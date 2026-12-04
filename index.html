@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>The Five Lands</title>
+<style>
+html,body{margin:0;height:100%;background:#1b1530;overflow:hidden;touch-action:none}
+canvas{display:block;margin:auto;image-rendering:pixelated;position:absolute;inset:0}
+#touch{position:fixed;inset:0;pointer-events:none}
+#touch>div{position:absolute;pointer-events:auto;border-radius:50%;background:#fff3;border:2px solid #fff6;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 14px sans-serif;user-select:none}
+#stick{left:4vmin;bottom:4vmin;width:28vmin;height:28vmin}
+#knob{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#fff8;left:8vmin;top:8vmin}
+#btnA{right:4vmin;bottom:14vmin;width:16vmin;height:16vmin}
+#btnB{right:22vmin;bottom:6vmin;width:14vmin;height:14vmin}
+#btnX{right:4vmin;bottom:32vmin;width:12vmin;height:12vmin}
+#touch{display:none}
+@media (pointer:coarse){#touch{display:block}}
+</style></head><body>
+<canvas id="game"></canvas>
+<div id="touch"><div id="stick"><div id="knob"></div></div><div id="btnA">Hit</div><div id="btnB">Dash</div><div id="btnX">Talk</div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
