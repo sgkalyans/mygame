@@ -27,6 +27,11 @@ const THEMES = {
     kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0], crack: [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0], soft: [],
     battle: { kick: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,1], crack: [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,0,1], soft: [] },
     melody: [0,null,null,null, null,null,1,null, 0,null,null,null, 3,null,null,null, 4,null,null,null, null,null,3,null, 1,null,null,null, 0,null,null,null] },
+  // Finale: bright and busy, all the drums at once
+  finale: { bpm: 112, root: 196, scale: [0, 2, 4, 7, 9, 12, 14],
+    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,0], crack: [0,0,1,0, 1,0,0,1, 0,1,1,0, 1,0,1,1], soft: [1,1,0,1, 1,0,1,1, 1,1,0,1, 1,0,1,1],
+    battle: { kick: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1], crack: [0,0,1,0, 0,1,0,1, 0,0,1,0, 0,1,0,1], soft: [] },
+    melody: [4,null,5,null, 4,2,0,null, 2,null,4,null, 5,null,null,null, 4,null,5,null, 6,5,4,null, 2,null,0,null, 0,null,null,null] },
 };
 export class AudioEngine {
   constructor() { this.ctx = null; this.mode = 'off'; this.theme = 'paddy'; this.vol = { music: 7, sound: 8 }; this.running = false; this.step = 0; this.nextT = 0; this.t0 = 0; this.last = {}; }

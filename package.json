@@ -1,0 +1,17 @@
+{
+  "name": "the-five-lands",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A top-down adventure across five lands. The game itself has no dependencies and no build step; Playwright is only used by the browser tests.",
+  "scripts": {
+    "start": "node tests/serve.mjs 8123",
+    "generate": "node tools/make_kolams.mjs && node tools/make_lands.js && node tools/make_sw.js",
+    "check": "node tools/check_kolams.mjs && node tests/rules.mjs",
+    "test:playthrough": "node tests/playthrough.mjs",
+    "test:touch": "node tests/touch.mjs",
+    "test:offline": "node tests/offline.mjs",
+    "test:perf": "node tests/perf.mjs",
+    "test": "npm run check && npm run test:playthrough && npm run test:touch && npm run test:offline && npm run test:perf"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

@@ -11,12 +11,15 @@ import { DialogueScene } from './dialogue.js';
 import { PauseScene } from './pause.js';
 import { KolamScene } from './kolam.js';
 import { FestivalScene } from './festival.js';
+import { PallanguzhiScene } from './pallanguzhi.js';
+import { EndingScene } from './ending.js';
+import { LEVELS, LAPSE } from '../pallanguzhi/rules.js';
 import { elderLines, sideQuestLines, fill } from '../systems/quests.js';
 import { LAND_IDS } from '../systems/lands.js';
 import { writeSlot, snapshot } from '../systems/save.js';
 
 const newState = look => ({ hearts: 3, maxHearts: 3, coins: 0, found: [], solved: [], quests: { main: 'none' }, sq: {}, sqGot: {}, metHorse: false,
-  abilities: { spin: false, dash: false, swim: false, lamp: false }, bossStarted: false, bossDefeated: false, restored: false, landsRestored: 0, drumPieces: 0, look, land: 0 });
+  abilities: { spin: false, dash: false, swim: false, lamp: false }, bossStarted: false, bossDefeated: false, restored: false, landsRestored: 0, drumPieces: 0, look, land: 0, champions: {}, goldenStick: false, ended: false, kolamsDone: 0 });
 
 export class WorldScene {
   constructor(map, saved, look, carry) {
@@ -36,7 +39,7 @@ export class WorldScene {
     this.tiles.forEach((row, y) => row.forEach((t, x) => { if (BREAKABLE[t]) { this.objects.push({ id: n++, x: x * TILE, y: y * TILE, kind: BREAKABLE[t] }); row[x] = '.'; } }));
     this.enemies = this.map.enemies.map((e, i) => Object.assign(new Enemy(e, TILE, st.land >= 3 ? 1 : 0), { id: i }));
     this.boss = new Boss(this.map.boss);
-    const s = this.map.spawn; this.player = game.player = new Player(s.x * TILE, s.y * TILE); this.player.look = st.look;
+    const s = this.map.spawn; this.player = game.player = new Player(s.x * TILE, s.y * TILE); this.player.look = st.look; this.player.gold = st.goldenStick;
     if (sv) { // restore the world as it was saved
       this.objects = this.objects.filter(o => sv.objects.includes(o.id)); this.enemies = this.enemies.filter(e => sv.enemies.includes(e.id));
       this.player.x = sv.player.x; this.player.y = sv.player.y; this.player.invuln = 1; st.bossStarted = false;
@@ -54,18 +57,34 @@ export class WorldScene {
   say(game, name, lines, onEnd) { game.push(new DialogueScene(name, lines, onEnd)); }
   talk(game, npc) {
     if (npc.kind === 'kolam') return this.openKolam(game, npc);
+    if (npc.kind === 'champion') return this.meetChampion(game, npc);
     const d = this.T.npcs[npc.id], st = game.state; let lines, onEnd;
-    if (npc.id === 'horse') { lines = st.metHorse ? d.repeat : d.intro; st.metHorse = true; }
+    if (npc.id === 'horse') {
+      if (st.finaleReady && !st.ended && d.finale) { lines = d.finale; onEnd = g => g.push(new EndingScene(this)); }
+      else if (st.ended && d.after) lines = d.after; else { lines = st.metHorse ? d.repeat : d.intro; st.metHorse = true; }
+    }
     else if (npc.id === 'elder') { lines = elderLines(game); if (st.bossDefeated && !st.restored) onEnd = g => g.push(new FestivalScene(this)); }
     else if (npc.kind === 'villager') lines = sideQuestLines(game, npc.id);
     else lines = d.lines;
     this.say(game, d.name, lines, onEnd);
   }
+  // The village champion plays pallanguzhi. The first win pays coins; beating all five champions gives the golden stick.
+  meetChampion(game, npc) {
+    const d = this.T.npcs.champion, st = game.state, ui = game.text.ui, id = this.map.id, beaten = st.champions[id];
+    this.say(game, d.name, beaten ? d.again : d.start, g => g.push(new PallanguzhiScene(d.name, LEVELS[st.land], (gg, res) => {
+      const lines = [...d[res]];
+      if (res === 'win' && !beaten) {
+        const pay = 10 + 5 * st.land; st.coins += pay; st.champions[id] = true; lines.push(fill(ui.pallanguzhi.pay, { n: pay }));
+        if (LAND_IDS.every(l => st.champions[l]) && !st.goldenStick) { st.goldenStick = true; this.player.gold = true; lines.push(ui.pallanguzhi.golden); gg.audio.sfx('fanfare'); }
+      }
+      this.say(gg, d.name, lines);
+    }, LAPSE[st.land])));
+  }
   openKolam(game, k) {
     const ui = game.text.ui, st = game.state;
     if (st.solved.includes(k.id)) return this.say(game, null, [ui.already]);
     game.push(new KolamScene(game.kolams[k.puzzle], g => {
-      st.solved.push(k.id); k.solved = true; g.audio.sfx('chime');
+      st.solved.push(k.id); st.kolamsDone++; k.solved = true; g.audio.sfx('chime');
       for (const { x, y } of k.opens || []) this.tiles[y][x] = ',';
       const lines = [];
       if (k.opens?.length) { lines.push(ui.gateOpens); g.audio.sfx('gate'); }

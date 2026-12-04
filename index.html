@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>The Five Lands</title>
+<meta name="theme-color" content="#1b1530"><meta name="description" content="A top-down adventure across five lands to rebuild the Festival Drum.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Five Lands">
 <style>
 html,body{margin:0;height:100%;background:#1b1530;overflow:hidden;touch-action:none}
 canvas{display:block;margin:auto;image-rendering:pixelated;position:absolute;inset:0}
@@ -12,10 +15,11 @@ canvas{display:block;margin:auto;image-rendering:pixelated;position:absolute;ins
 #btnA{right:4vmin;bottom:14vmin;width:16vmin;height:16vmin}
 #btnB{right:22vmin;bottom:6vmin;width:14vmin;height:14vmin}
 #btnX{right:4vmin;bottom:32vmin;width:12vmin;height:12vmin}
+#btnP{right:2vmin;top:2vmin;width:10vmin;height:10vmin;font-size:9px!important}
 #touch{display:none}
 @media (pointer:coarse){#touch{display:block}}
 </style></head><body>
 <canvas id="game"></canvas>
-<div id="touch"><div id="stick"><div id="knob"></div></div><div id="btnA">Hit</div><div id="btnB">Dash</div><div id="btnX">Talk</div></div>
+<div id="touch"><div id="stick"><div id="knob"></div></div><div id="btnA"></div><div id="btnB"></div><div id="btnX"></div><div id="btnP"></div></div>
 <script type="module" src="src/main.js"></script>
 </body></html>

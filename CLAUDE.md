@@ -11,3 +11,8 @@
 - `node tools/make_kolams.mjs` writes lands 2-5 kolam puzzles into data/kolams.json; `node tools/check_kolams.mjs` proves every puzzle is solvable.
 - `node tools/make_lands.js` writes data/lands/<id>.json for all five lands and fails if anything is unreachable, a gate leaks, or an entity is misplaced.
 - Per-land text (story, elders, side quests, boss and festival lines) lives in data/dialogue.json under `land.<id>`.
+- `node tools/make_sw.js` regenerates sw.js (offline cache, versioned by a hash of every game file). Run it after ANY change to index.html, src/, data/ or icons/, and commit it. `node tools/make_icons.mjs` re-renders the PNG icons from icons/icon.svg.
+
+## Tests (run before marking a feature done; all use headless Chromium via Playwright, or plain Node)
+- `npm run check` (kolam solvability + pallanguzhi rules/balance), `npm run test:playthrough` (all 5 lands, champions, ending, save/continue), `npm run test:touch`, `npm run test:offline`, `npm run test:perf` (4x CPU slowdown, mobile viewport), or `npm test` for all.
+- Pallanguzhi: rules in src/pallanguzhi/rules.js (pure logic), scene in src/scenes/pallanguzhi.js, champion strength in LEVELS/LAPSE. Ending: src/scenes/ending.js (uses drawCentre from src/scenes/centres.js). Scenes that cover the whole screen set `opaque = true` so scenes beneath are not drawn.

@@ -27,15 +27,12 @@ export class Renderer {
   }
   rect(x, y, w, h, c) { this.ctx.fillStyle = c; this.ctx.fillRect(Math.round(x - this.cam.x), Math.round(y - this.cam.y), w, h); }
   text(s, x, y, c = '#fff') { this.ctx.fillStyle = c; this.ctx.font = '8px monospace'; this.ctx.fillText(s, x, y); }
-  // Desaturate the frame by (1 - colour). With sweepX set, pixels left of it are already restored to full colour.
+  // Desaturate the frame by (1 - colour). With sweepX set, pixels left of it are already restored to full colour (soft 14 px edge).
+  // Uses the canvas 'saturation' blend: a grey layer of alpha g keeps each pixel's luminance and removes g of its colour. No pixel loops.
   grey(colour, sweepX = this.sweepX) {
     if (colour >= 1 && sweepX == null) return;
-    const c = this.ctx, d = c.getImageData(0, 0, W, H), a = d.data, g = 1 - colour;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const k = sweepX == null ? g : g * Math.min(1, Math.max(0, (x - sweepX) / 14 + 0.5)); if (k <= 0) continue;
-      const i = (y * W + x) * 4, l = a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11;
-      a[i] += (l - a[i]) * k; a[i + 1] += (l - a[i + 1]) * k; a[i + 2] += (l - a[i + 2]) * k;
-    }
-    c.putImageData(d, 0, 0);
+    const c = this.ctx, g = 1 - colour; let fill = `rgba(128,128,128,${g})`;
+    if (sweepX != null) { const gr = c.createLinearGradient(sweepX - 7, 0, sweepX + 7, 0); gr.addColorStop(0, 'rgba(128,128,128,0)'); gr.addColorStop(1, fill); fill = gr; }
+    c.globalCompositeOperation = 'saturation'; c.fillStyle = fill; c.fillRect(-8, -8, W + 16, H + 16); c.globalCompositeOperation = 'source-over';
   }
 }

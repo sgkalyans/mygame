@@ -6,6 +6,7 @@ import { readSlot, SLOTS, fmtTime } from '../systems/save.js';
 import { fill } from '../systems/quests.js';
 // Title: a kolam draws itself, then Continue / New Game / Settings. Slot picker, then boy/girl look for a new game.
 export class TitleScene {
+  opaque = true;
   constructor() { this.t = 0; this.view = 'main'; this.mode = 'new'; }
   enter(game) {
     const pz = game.kolams.h2, path = solve(pz); this.path = path; this.pz = pz; this.edges = expandEdges(pz).length;

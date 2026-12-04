@@ -69,7 +69,68 @@
    "Misty Hills",
    "Sunbaked Wasteland"
   ],
-  "landIntro": "Chapter {n}: {name}"
+  "landIntro": "Chapter {n}: {name}",
+  "pallanguzhi": {
+   "title": "Pallanguzhi",
+   "you": "You",
+   "foe": "Champion",
+   "yourTurn": "Your turn: choose one of your cups.",
+   "foeTurn": "{name} is choosing...",
+   "hand": "Seeds in hand: {n}",
+   "captured": "Captured {n} seeds!",
+   "win": "You win!",
+   "lose": "The champion wins.",
+   "draw": "A draw.",
+   "score": "{a} seeds to {b}",
+   "forfeitAsk": "Press Esc again to give up.",
+   "forfeit": "You gave up the game.",
+   "pay": "You win {n} coins.",
+   "help": "Left and Right: choose a cup. E: sow. Esc: give up.",
+   "tapHelp": "Tap a cup on the bottom row to sow it.",
+   "continue": "Press E to continue.",
+   "empty": "Pick a cup that has seeds.",
+   "golden": "You have beaten all five champions! Your stick is now gold.",
+   "giveUp": "Give up"
+  },
+  "ending": {
+   "captions": [
+    "One by one, the five drum pieces fly home across the lands.",
+    "They join together. The Festival Drum is whole again!",
+    "Paddy Farmlands: the harvest pot bubbles over, and the whole village feasts.",
+    "Pasture Forest: the painted ox parades through the green, bells ringing.",
+    "Fishing Coast: the flagged boat rides the waves, and the nets are full.",
+    "Misty Hills: the great lamp glows, and the mist turns to gold.",
+    "Sunbaked Wasteland: the drum calls the clouds, and the rain falls at last.",
+    "Night falls over all five lands, and the Festival Drum sounds once more.",
+    "The clay horse guardian wakes. For one night only, it is alive.",
+    "Beneath the stars, the wanderer dances with the horse, and every land celebrates as one."
+   ],
+   "skip": "E: skip",
+   "credits": [
+    "THE FIVE LANDS",
+    "",
+    "The Festival Drum is whole,",
+    "and every land is bright again.",
+    "",
+    "Thank you for playing!",
+    "",
+    "Play time: {time}",
+    "Coins: {coins}",
+    "Kolam puzzles solved: {kolams}",
+    "Champions beaten: {champs} of 5",
+    "Golden stick: {gold}",
+    "",
+    "Press E to return to the title"
+   ],
+   "yes": "earned",
+   "no": "not yet"
+  },
+  "touch": {
+   "hit": "Hit",
+   "dash": "Dash",
+   "talk": "Talk",
+   "pause": "Menu"
+  }
  },
  "land": {
   "paddy": {
@@ -162,6 +223,26 @@
       "Now the rice can be stirred properly."
      ],
      "reward": 15
+    },
+    "champion": {
+     "name": "Granary Champion",
+     "start": [
+      "Welcome, wanderer! I am the pallanguzhi champion of this village. The board has two rows of seven cups, with five seeds in each.",
+      "Pick one of your cups, on the bottom row, and sow its seeds one by one to the right. If your last seed lands in a cup that already has seeds, pick that cup up and keep sowing.",
+      "If it lands in an empty cup, you win the seeds in the cup just after it, and your turn ends. Win more seeds than me and I will pay you coins. Shall we play?"
+     ],
+     "again": [
+      "Back for another game? The cups are ready."
+     ],
+     "win": [
+      "Well played! Your seeds ran like a river. Take your coins, you have earned them."
+     ],
+     "lose": [
+      "A fine game, but the cups were with me today. Come back and try again."
+     ],
+     "draw": [
+      "A draw! We are well matched. Come back for a rematch."
+     ]
     }
    },
    "boss": {
@@ -273,6 +354,24 @@
       "It sounds better than ever."
      ],
      "reward": 15
+    },
+    "champion": {
+     "name": "Cowherd Champion",
+     "start": [
+      "Hello there! The cowherds play pallanguzhi while the herd rests. Sow your seeds well, because I do not go easy on visitors. Shall we play?"
+     ],
+     "again": [
+      "Back for another game? The cups are ready."
+     ],
+     "win": [
+      "Well played! Your seeds ran like a river. Take your coins, you have earned them."
+     ],
+     "lose": [
+      "A fine game, but the cups were with me today. Come back and try again."
+     ],
+     "draw": [
+      "A draw! We are well matched. Come back for a rematch."
+     ]
     }
    },
    "boss": {
@@ -382,6 +481,24 @@
       "Not a single crab inside, but that is how I like it."
      ],
      "reward": 15
+    },
+    "champion": {
+     "name": "Net Mender Champion",
+     "start": [
+      "Ah, a wanderer from the fields! Between the tides, we play pallanguzhi on a board carved from driftwood. Care for a game?"
+     ],
+     "again": [
+      "Back for another game? The cups are ready."
+     ],
+     "win": [
+      "Well played! Your seeds ran like a river. Take your coins, you have earned them."
+     ],
+     "lose": [
+      "A fine game, but the cups were with me today. Come back and try again."
+     ],
+     "draw": [
+      "A draw! We are well matched. Come back for a rematch."
+     ]
     }
    },
    "boss": {
@@ -491,6 +608,24 @@
       "It flies better than before."
      ],
      "reward": 15
+    },
+    "champion": {
+     "name": "Shepherd Champion",
+     "start": [
+      "The mist is thick today, so the shepherds are playing pallanguzhi. Plan ahead and the cups will favour you. Care for a game?"
+     ],
+     "again": [
+      "Back for another game? The cups are ready."
+     ],
+     "win": [
+      "Well played! Your seeds ran like a river. Take your coins, you have earned them."
+     ],
+     "lose": [
+      "A fine game, but the cups were with me today. Come back and try again."
+     ],
+     "draw": [
+      "A draw! We are well matched. Come back for a rematch."
+     ]
     }
    },
    "boss": {
@@ -535,6 +670,13 @@
      ],
      "repeat": [
       "Find the Shrine Elder. The Gloom waits in the arena."
+     ],
+     "finale": [
+      "You have carried every piece, wanderer. Five lands, five festivals, and one drum.",
+      "Come. It is time to hear the whole drum. Stand beside me and watch."
+     ],
+     "after": [
+      "The drum is whole, and every land is bright again. Thank you, wanderer."
      ]
     },
     "elder": {
@@ -600,6 +742,24 @@
       "Now the pair is whole again."
      ],
      "reward": 15
+    },
+    "champion": {
+     "name": "Well Keeper Champion",
+     "start": [
+      "Few travellers come this far, wanderer. I am the last champion, and my board has seen a thousand games. Dare you sit down and play?"
+     ],
+     "again": [
+      "Back for another game? The cups are ready."
+     ],
+     "win": [
+      "Well played! Your seeds ran like a river. Take your coins, you have earned them."
+     ],
+     "lose": [
+      "A fine game, but the cups were with me today. Come back and try again."
+     ],
+     "draw": [
+      "A draw! We are well matched. Come back for a rematch."
+     ]
     }
    },
    "boss": {

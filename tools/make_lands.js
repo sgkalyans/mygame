@@ -25,7 +25,7 @@ function build(L, attempt) {
   const R = rngf(L.seed * 1000 + attempt * 7919), g = Array.from({ length: H }, () => Array(W).fill('.'));
   const set = (x, y, c) => { if (x >= 0 && y >= 0 && x < W && y < H) g[y][x] = c; };
   const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c); };
-  const ents = { horse: [27, 16], elder: [31, 16], grandmother: [31, 19], sq1: [22, 19], sq2: [37, 19] };
+  const ents = { horse: [27, 16], elder: [31, 16], grandmother: [31, 19], champion: [35, 16], sq1: [22, 19], sq2: [37, 19] };
   const items = [[14, 6], [55, 31], [15, 33]], stones = [[12, 13], [12, 22], [47, 23], [40, 15], [44, 27]], sqItems = [[30, 5], [28, 30]];
   const keep = [...Object.values(ents), ...items, ...stones, ...sqItems, [28, 17], [72, 17]];
   const protectedTile = (x, y) => keep.some(([a, b]) => Math.abs(a - x) <= 2 && Math.abs(b - y) <= 2) || (x >= 20 && x <= 59 && y >= 12 && y <= 23) || (x >= 60 && y >= 12 && y <= 23);
@@ -93,7 +93,7 @@ function output(L) {
   const zr = (id, x0, y0, x1, y1) => ({ id, x0: Math.min(X(x0), X(x1)), x1: Math.max(X(x0), X(x1)), y0: Math.min(Y(y0), Y(y1)), y1: Math.max(Y(y0), Y(y1)), ...(L.darkZone === id ? { dark: true } : {}) });
   const rectT = (x0, y0, x1, y1) => ({ x0: Math.min(X(x0), X(x1)), x1: Math.max(X(x0), X(x1)), y0: Math.min(Y(y0), Y(y1)), y1: Math.max(Y(y0), Y(y1)) });
   const opens = [[[9, 11], [10, 11]], [[9, 24], [10, 24]], [[49, 24], [50, 24]], [], []];
-  const npcs = [{ id: 'horse', kind: 'horse', ...P(r.ents.horse) }, { id: 'elder', kind: 'elder', ...P(r.ents.elder) }, { id: 'grandmother', kind: 'grandmother', ...P(r.ents.grandmother) },
+  const npcs = [{ id: 'horse', kind: 'horse', ...P(r.ents.horse) }, { id: 'elder', kind: 'elder', ...P(r.ents.elder) }, { id: 'grandmother', kind: 'grandmother', ...P(r.ents.grandmother) }, { id: 'champion', kind: 'champion', color: L.champ || '#2a6a8a', ...P(r.ents.champion) },
     { id: 'sq1', kind: 'villager', color: L.sq[0][0], ...P(r.ents.sq1) }, { id: 'sq2', kind: 'villager', color: L.sq[1][0], ...P(r.ents.sq2) }];
   const out = { id: L.id, w: W, h: H, spawn: P([28, 17]), npcs,
     items: r.items.map((p, i) => ({ id: L.items[i][0], color: L.items[i][1], ...P(p) })), sqItems: r.sqItems.map((p, i) => ({ id: 'sq' + (i + 1), color: L.sq[i][0], ...P(p) })),

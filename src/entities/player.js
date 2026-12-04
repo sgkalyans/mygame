@@ -67,10 +67,11 @@ export class Player {
     r.rect(this.x + 5, this.y, 6, 5, '#8a5a3a');
     if (this.look === 'girl') { r.rect(this.x + 4, this.y - 1, 8, 3, '#2a1a1a'); r.rect(this.x + 11, this.y + 2, 2, 8, '#2a1a1a'); r.rect(this.x + 4, this.y + 11, 8, 3, '#c0392b'); } // hair braid, red wrap
     else r.rect(this.x + 5, this.y - 1, 6, 2, '#2a1a1a'); // short hair
+    if (this.gold) r.rect(this.x + 13, this.y + 3, 2, 10, '#f2c230'); // golden stick carried at the side
     r.rect(this.x + 7 + Math.sign(this.face.x) * 2, this.y + 6 + Math.sign(this.face.y) * 2, 2, 2, '#fff');
     if (this.spinT > 0) { // stick sweeping round the wanderer
       const a = (SPIN_TIME - this.spinT) / SPIN_TIME * Math.PI * 4, cx = this.x + 8, cy = this.y + 10;
-      for (let i = 0; i < 4; i++) { const b = a + i * Math.PI / 2; r.rect(cx + Math.cos(b) * 20 - 3, cy + Math.sin(b) * 20 - 3, 6, 6, '#d9c08a'); }
-    } else { const s = this.strikeBox; if (s) r.rect(s.x + 3, s.y + 3, s.w - 6, s.h - 6, this.combo === 3 ? '#ffe9a0' : '#d9c08a'); }
+      for (let i = 0; i < 4; i++) { const b = a + i * Math.PI / 2; r.rect(cx + Math.cos(b) * 20 - 3, cy + Math.sin(b) * 20 - 3, 6, 6, this.gold ? '#f2c230' : '#d9c08a'); }
+    } else { const s = this.strikeBox; if (s) r.rect(s.x + 3, s.y + 3, s.w - 6, s.h - 6, this.combo === 3 ? '#ffe9a0' : this.gold ? '#f2c230' : '#d9c08a'); }
   }
 }
