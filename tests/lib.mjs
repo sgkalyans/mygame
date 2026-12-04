@@ -14,6 +14,6 @@ export async function open({ mobile = false, throttle = 1, url, sw = false } = {
   // Press Action until no dialogue is on top (stops at any other scene).
   const talkOut = async (max = 30) => { for (let i = 0; i < max && (await top()) === 'DialogueScene'; i++) await tap('KeyE'); };
   // Title -> Continue/New game -> slot 1 -> look; ends in the world with the intro dialogue finished.
-  const newGame = async () => { for (let i = 0; i < 4; i++) await tap('KeyE'); await sleep(300); await talkOut(); };
+  const newGame = async () => { for (let i = 0; i < 4; i++) await tap('KeyE'); await sleep(300); if ((await top()) === 'HelpScene') await tap('Escape'); await talkOut(); };
   return { ctx, page, G, sleep, tap, top, talkOut, newGame, errors, close: async () => { await browser.close(); srv?.close(); } };
 }

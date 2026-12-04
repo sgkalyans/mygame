@@ -130,6 +130,42 @@
    "dash": "Dash",
    "talk": "Talk",
    "pause": "Menu"
+  },
+  "howToPlay": "How to Play",
+  "help": {
+   "title": "How to Play",
+   "page": "Page {a} of {b}",
+   "next": "E or tap: next page",
+   "close": "E or tap: close",
+   "goal": [
+    "Your aim: rebuild the Festival Drum. Its five pieces are hidden, one in each of five lands.",
+    "In every land:",
+    "1. Talk to the Village Elder (orange robe) in the village.",
+    "2. Walk up to a kolam stone and solve it: draw one line over every path. This opens a gate.",
+    "3. Find the 3 festival items beyond the gates. Ask villagers for side quests too.",
+    "4. When all 3 are found, the boss arena opens. Beat the boss.",
+    "5. Talk to the Elder again to start the festival."
+   ],
+   "keys": [
+    "Move: arrow keys or WASD",
+    "Hit: J or Space. Hold and let go to spin, once learned.",
+    "Dash: K or Shift, once learned.",
+    "Talk and read on: E or Enter. Stand next to someone, facing them.",
+    "Pause menu, map, saving: Esc",
+    "Kolam: drag with the mouse, or arrows to draw. Z undoes, R resets."
+   ],
+   "touch": [
+    "Move: drag the round stick on the left.",
+    "Hit: the Hit button. Hold and let go to spin, once learned.",
+    "Dash: the Dash button, once learned.",
+    "Talk and read on: the Talk button, standing next to someone.",
+    "Pause menu, map, saving: the Menu button, top right.",
+    "Kolam: touch the first dot and drag along the paths."
+   ],
+   "tips": [
+    "Break bushes and pots for coins and hearts. Hit in time with the drum beat for a bonus. The game saves when you enter a new area."
+   ],
+   "controls": "Controls"
   }
  },
  "land": {

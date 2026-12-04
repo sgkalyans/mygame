@@ -1,6 +1,7 @@
 import { W, H } from '../renderer.js';
 import { Menu } from './menu.js';
 import { SettingsScene } from './settings.js';
+import { HelpScene } from './help.js';
 import { solve, expandEdges } from '../kolam/checker.js';
 import { readSlot, SLOTS, fmtTime } from '../systems/save.js';
 import { fill } from '../systems/quests.js';
@@ -18,8 +19,9 @@ export class TitleScene {
     this.main = new Menu([
       { label: u.continue, disabled: !any, select: () => { this.mode = 'continue'; this.slots(game); } },
       { label: u.newGame, select: () => { this.mode = 'new'; this.slots(game); } },
+      { label: u.howToPlay, select: g => g.push(new HelpScene()) },
       { label: u.settings, select: g => g.push(new SettingsScene()) },
-    ], 112, 142, 14);
+    ], 112, 134, 13);
     this.menu = this.main; this.view = 'main';
   }
   slots(game) {
@@ -34,7 +36,7 @@ export class TitleScene {
   }
   looks(game) {
     const u = game.text.ui;
-    this.menu = new Menu([{ label: u.boy, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'boy')) }, { label: u.girl, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'girl')) }, { label: u.back, select: g => this.slots(g) }], 120, 128, 14);
+    this.menu = new Menu([{ label: u.boy, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'boy'), g.push(new HelpScene())) }, { label: u.girl, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'girl'), g.push(new HelpScene())) }, { label: u.back, select: g => this.slots(g) }], 120, 128, 14);
     this.view = 'looks';
   }
   update(dt, game) {

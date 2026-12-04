@@ -25,6 +25,8 @@ disk will not work: browsers block ES modules on `file://`.)
 | Pause | Esc / P | Menu (top right) | Start |
 | Kolam: undo, reset | Z, R | buttons | n/a |
 
+The same instructions are in the game: "How to Play" on the title screen and in the pause menu (it also appears when a new game starts).
+
 Pallanguzhi: Left/Right pick a cup, E sows it (hold E to speed up), Esc twice gives up. On touch, tap a cup.
 
 ## The game

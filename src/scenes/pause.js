@@ -1,6 +1,7 @@
 import { W, H } from '../renderer.js';
 import { Menu, panel } from './menu.js';
 import { SettingsScene } from './settings.js';
+import { HelpScene } from './help.js';
 import { questList, fill } from '../systems/quests.js';
 // Pause menu: Resume, Quest Log, Map, Settings, Save and Quit.
 export class PauseScene {
@@ -11,9 +12,10 @@ export class PauseScene {
       { label: u.resume, select: g => g.pop() },
       { label: u.questLog, select: () => { this.view = 'log'; } },
       { label: u.map, select: () => { this.view = 'map'; } },
+      { label: u.howToPlay, select: g => g.push(new HelpScene()) },
       { label: u.settings, select: g => g.push(new SettingsScene()) },
       { label: u.saveQuit, select: g => { this.world.save(g); g.toTitle(); } },
-    ], 60, 62, 15);
+    ], 60, 56, 14);
   }
   update(dt, game) {
     const i = game.input;
