@@ -4,7 +4,10 @@ import { SOLID } from './tiles.js';
 export function isSolid(scene, px, py) {
   const m = scene.map, x = Math.floor(px / TILE), y = Math.floor(py / TILE);
   if (x < 0 || y < 0 || x >= m.w || y >= m.h) return true;
-  if (SOLID.has(scene.tiles[y][x])) return true;
+  const t = scene.tiles[y][x];
+  if (SOLID.has(t)) return true;
+  if (t === 's' && !scene.abilities?.swim) return true; // shallow water needs the swim ability
+  if (t === 'X' && !scene.roadOpen) return true;          // the road to the next land opens with the festival
   if (scene.npcs.some(n => px >= n.x + 3 && px < n.x + 13 && py >= n.y + 4 && py < n.y + 15)) return true;
   return scene.objects.some(o => px >= o.x + 2 && px < o.x + 14 && py >= o.y + 2 && py < o.y + 15);
 }

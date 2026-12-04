@@ -37,18 +37,18 @@ export class PauseScene {
     }
   }
   drawMap(r, game) {
-    const c = r.ctx, u = game.text.ui, st = game.state, lands = game.text.lands, cols = ['#5f9e4a', '#2f7a3a', '#3a78b8', '#8a70c0', '#c0623a'];
+    const c = r.ctx, u = game.text.ui, st = game.state, names = u.landNames, cols = ['#5f9e4a', '#3d7a3a', '#3a78b8', '#8a70c0', '#c0623a'];
     r.text(u.map, 52, 40, '#d9b05a');
     const xs = [60, 100, 140, 180, 220], ys = [90, 70, 100, 66, 92];
     c.strokeStyle = '#6a607a'; c.lineWidth = 2; c.beginPath(); xs.forEach((x, i) => i ? c.lineTo(x + 12, ys[i] + 12) : c.moveTo(x + 12, ys[i] + 12)); c.stroke();
-    lands.forEach((n, i) => {
-      const done = i < st.landsRestored, open = i === 0 || i <= st.landsRestored;
+    names.forEach((n, i) => {
+      const done = i < st.landsRestored, open = i <= st.landsRestored;
       c.fillStyle = done ? cols[i] : open ? '#8a8a96' : '#4a4458'; c.fillRect(xs[i], ys[i], 24, 24);
-      if (i === 0) { c.strokeStyle = '#f2c230'; c.strokeRect(xs[i] - 2, ys[i] - 2, 28, 28); r.text(u.here, xs[i] - 6, ys[i] + 38, '#f2c230'); }
-      if (!open) r.text(u.locked, xs[i] - 2, ys[i] + 38, '#6a607a');
+      if (i === st.land) { c.strokeStyle = '#f2c230'; c.strokeRect(xs[i] - 2, ys[i] - 2, 28, 28); r.text(u.here, xs[i] - 6, ys[i] + 38, '#f2c230'); }
+      else if (!open) r.text(u.locked, xs[i] - 2, ys[i] + 38, '#6a607a');
       r.text(String(i + 1), xs[i] + 9, ys[i] + 17, '#1b1530');
     });
-    r.text(lands[0], 52, H - 36, '#c8c0d8');
+    r.text(names[st.land], 52, H - 36, '#c8c0d8');
   }
 }
 function wrap(ctx, text, w) {

@@ -7,6 +7,26 @@ const THEMES = {
     soft:  [0,1,0,1, 0,1,0,0, 0,1,0,1, 0,0,0,1],
     battle: { kick: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1], crack: [0,0,1,0, 0,1,0,1, 0,0,1,0, 0,1,0,1], soft: [] },
     melody: [0,null,2,null, 4,null,3,2, 1,null,0,null, 2,null,null,null, 4,null,5,null, 7,null,5,4, 3,null,2,null, 0,null,null,null] },
+  // Pasture Forest: steady, walking pulse
+  forest: { bpm: 96, root: 174.6, scale: [0, 2, 3, 5, 7, 8, 10],
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1], crack: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,0], soft: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    battle: { kick: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,0], crack: [0,1,0,1, 0,1,0,1, 0,1,0,1, 0,1,1,1], soft: [] },
+    melody: [0,null,null,2, 3,null,2,null, 0,null,null,null, 4,null,3,2, 5,null,null,4, 3,null,2,null, 0,null,2,null, 0,null,null,null] },
+  // Fishing Coast: rolling, swung feel
+  coast: { bpm: 116, root: 220, scale: [0, 2, 4, 7, 9, 12, 14],
+    kick:  [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0], crack: [0,0,1,0, 0,1,0,0, 1,0,0,1, 0,0,1,0], soft: [0,1,1,0, 0,1,1,0, 0,1,1,0, 0,1,1,0],
+    battle: { kick: [1,0,0,1, 1,0,0,1, 1,0,0,1, 1,0,1,1], crack: [0,0,1,0, 0,1,0,1, 0,0,1,0, 1,0,1,0], soft: [] },
+    melody: [0,null,1,2, 4,null,2,1, 0,null,1,null, 2,null,null,null, 3,null,4,null, 2,null,1,2, 0,null,null,1, 0,null,null,null] },
+  // Misty Hills: slow and airy
+  hills: { bpm: 72, root: 233, scale: [0, 1, 4, 7, 8, 12, 13],
+    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0], crack: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1], soft: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    battle: { kick: [1,0,0,0, 1,0,0,0, 1,0,0,1, 1,0,0,0], crack: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,1,0,1], soft: [] },
+    melody: [0,null,null,null, 2,null,null,null, 4,null,null,3, 2,null,null,null, 1,null,null,null, 3,null,null,2, 0,null,null,null, null,null,null,null] },
+  // Sunbaked Wasteland: sparse
+  waste: { bpm: 88, root: 196, scale: [0, 1, 3, 5, 7, 8, 10],
+    kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0], crack: [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0], soft: [],
+    battle: { kick: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,1], crack: [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,0,1], soft: [] },
+    melody: [0,null,null,null, null,null,1,null, 0,null,null,null, 3,null,null,null, 4,null,null,null, null,null,3,null, 1,null,null,null, 0,null,null,null] },
 };
 export class AudioEngine {
   constructor() { this.ctx = null; this.mode = 'off'; this.theme = 'paddy'; this.vol = { music: 7, sound: 8 }; this.running = false; this.step = 0; this.nextT = 0; this.t0 = 0; this.last = {}; }

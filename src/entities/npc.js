@@ -8,6 +8,9 @@ export class Npc {
       r.rect(x + 1, y + 4, 14, 11, '#8a8090'); r.rect(x + 2, y + 5, 12, 9, '#a8a0b0');
       const c = this.solved ? '#f2c230' : '#f4f0e0'; r.rect(x + 7, y + 6, 2, 7, c); r.rect(x + 4, y + 9, 8, 2, c); return;
     }
+    if (this.kind === 'villager') { // quest giver in a coloured wrap
+      r.rect(x + 4, y + 3, 8, 11, this.color || '#c0392b'); r.rect(x + 5, y, 6, 5, '#8a5a3a'); r.rect(x + 5, y - 1, 6, 2, '#2a1a1a'); r.rect(x + 7, y + 7, 2, 7, '#f0c060'); return;
+    }
     if (this.kind === 'horse') { // clay guardian horse, terracotta
       r.rect(x + 1, y + 6, 13, 8, '#b5532e'); r.rect(x + 9, y + 1, 5, 7, '#c0623a'); r.rect(x + 12, y + 2, 2, 2, '#fff'); r.rect(x + 2, y + 13, 2, 3, '#8a3a1a'); r.rect(x + 11, y + 13, 2, 3, '#8a3a1a'); r.rect(x, y + 5, 3, 3, '#f0c060');
     } else {

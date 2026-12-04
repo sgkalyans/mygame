@@ -33,7 +33,7 @@ export class TitleScene {
   }
   looks(game) {
     const u = game.text.ui;
-    this.menu = new Menu([{ label: u.boy, select: g => g.startWorld(this.pending, null, 'boy') }, { label: u.girl, select: g => g.startWorld(this.pending, null, 'girl') }, { label: u.back, select: g => this.slots(g) }], 120, 128, 14);
+    this.menu = new Menu([{ label: u.boy, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'boy')) }, { label: u.girl, select: g => (g.playTime = 0, g.startWorld(this.pending, null, 'girl')) }, { label: u.back, select: g => this.slots(g) }], 120, 128, 14);
     this.view = 'looks';
   }
   update(dt, game) {

@@ -1,136 +1,626 @@
 {
-  "debugHelp": "Move: WASD/arrows. Hit: J. Talk: E. Pause: Esc",
-  "ui": {
-    "pauseTitle": "Paused",
-    "resume": "Resume",
-    "questLog": "Quest Log",
-    "back": "Back",
-    "open": "Open quests",
-    "finished": "Finished quests",
-    "none": "Nothing here yet.",
-    "found": "You found: {item}!",
-    "allFound": "All three festival items are found! The boss arena gate swings open.",
-    "kolam": {
-      "title": "Kolam Gate",
-      "hint": "Draw ONE line over every path. Use each path once.",
-      "undo": "Undo (Z)",
-      "reset": "Reset (R)",
-      "leave": "Leave (Esc)",
-      "solved": "Kolam complete!",
-      "start": "Press E to start (or drag from a dot)."
-    },
-    "gateOpens": "The kolam is complete. The gate swings open!",
-    "bonusHeart": "A hard kolam, solved! You feel stronger: +1 heart.",
-    "already": "This kolam is already complete.",
-    "kolamStone": "Kolam stone",
-    "bossName": "Grey Crow King",
-    "defeat": [
-      "You collapse... and wake at the village gate, rested and whole. The Gloom is not done with you yet."
-    ],
-    "bossDown": [
-      "The Grey Crow King tumbles from the sky and scatters into grey dust.",
-      "Something shining clatters to the ground: a piece of the Festival Drum! Return to the Village Elder."
-    ],
-    "title": "The Five Lands",
-    "pressAny": "Press any key",
-    "continue": "Continue",
-    "newGame": "New Game",
-    "settings": "Settings",
-    "chooseSlot": "Choose a save slot",
-    "slot": "Slot {n}",
-    "empty": "Empty",
-    "slotInfo": "Slot {n}: {lands}/5 lands  {time}",
-    "chooseLook": "Choose your wanderer",
-    "boy": "Boy",
-    "girl": "Girl",
-    "map": "Map",
-    "saveQuit": "Save and Quit",
-    "saved": "Saved",
-    "drumPieces": "Drum pieces: {n}/5",
-    "locked": "Locked",
-    "here": "You are here",
-    "settingsTitle": "Settings",
-    "music": "Music volume: {v}",
-    "sound": "Sound volume: {v}",
-    "shake": "Screen shake: {v}",
-    "textSpeed": "Text speed: {v}",
-    "rhythm": "Rhythm bonus: {v}",
-    "on": "On",
-    "off": "Off",
-    "speeds": [
-      "Slow",
-      "Normal",
-      "Fast"
-    ],
-    "festival": [
-      "The clay pot boils over and the whole village cheers! The Harvest Festival is back.",
-      "Colour floods across the Paddy Farmlands.",
-      "You learned the spin attack! Hold the attack button, then let go.",
-      "Your heart grows stronger: +1 heart.",
-      "You hold the first piece of the Festival Drum. One down, four to go.",
-      "The road to the Pasture Forest is open, but that adventure is still to come."
-    ],
-    "festivalElder": "Neighbours, come! The wanderer has saved our harvest!"
+ "debugHelp": "Move: WASD/arrows. Hit: J. Talk: E. Pause: Esc",
+ "ui": {
+  "pauseTitle": "Paused",
+  "resume": "Resume",
+  "questLog": "Quest Log",
+  "back": "Back",
+  "open": "Open quests",
+  "finished": "Finished quests",
+  "none": "Nothing here yet.",
+  "found": "You found: {item}!",
+  "allFound": "All three festival items are found! The boss arena gate swings open.",
+  "kolam": {
+   "title": "Kolam Gate",
+   "hint": "Draw ONE line over every path. Use each path once.",
+   "undo": "Undo (Z)",
+   "reset": "Reset (R)",
+   "leave": "Leave (Esc)",
+   "solved": "Kolam complete!",
+   "start": "Press E to start (or drag from a dot).",
+   "dark": "The pattern is hidden in the dark. A lamp would show it."
   },
-  "items": {
+  "gateOpens": "The kolam is complete. The gate swings open!",
+  "bonusHeart": "A hard kolam, solved! You feel stronger: +1 heart.",
+  "already": "This kolam is already complete.",
+  "kolamStone": "Kolam stone",
+  "defeat": [
+   "You collapse... and wake at the village gate, rested and whole. The Gloom is not done with you yet."
+  ],
+  "title": "The Five Lands",
+  "pressAny": "Press any key",
+  "continue": "Continue",
+  "newGame": "New Game",
+  "settings": "Settings",
+  "chooseSlot": "Choose a save slot",
+  "slot": "Slot {n}",
+  "empty": "Empty",
+  "slotInfo": "Slot {n}: {lands}/5 lands  {time}",
+  "chooseLook": "Choose your wanderer",
+  "boy": "Boy",
+  "girl": "Girl",
+  "map": "Map",
+  "saveQuit": "Save and Quit",
+  "saved": "Saved",
+  "drumPieces": "Drum pieces: {n}/5",
+  "locked": "Locked",
+  "here": "You are here",
+  "settingsTitle": "Settings",
+  "music": "Music volume: {v}",
+  "sound": "Sound volume: {v}",
+  "shake": "Screen shake: {v}",
+  "textSpeed": "Text speed: {v}",
+  "rhythm": "Rhythm bonus: {v}",
+  "on": "On",
+  "off": "Off",
+  "speeds": [
+   "Slow",
+   "Normal",
+   "Fast"
+  ],
+  "sqStart": "New quest: {title}",
+  "sqDone": "Quest complete: {title}",
+  "sqCoins": "You receive {n} coins.",
+  "dash": "Dash",
+  "landNames": [
+   "Paddy Farmlands",
+   "Pasture Forest",
+   "Fishing Coast",
+   "Misty Hills",
+   "Sunbaked Wasteland"
+  ],
+  "landIntro": "Chapter {n}: {name}"
+ },
+ "land": {
+  "paddy": {
+   "name": "Paddy Farmlands",
+   "quest": {
+    "title": "The Harvest Festival",
+    "desc": "Find the 3 festival items: {items}. Found {n} of 3."
+   },
+   "items": {
     "clay_pot": "Clay Pot",
     "sugarcane": "Sugarcane Bundle",
     "rice_flour": "Kolam Rice Flour"
-  },
-  "quests": {
-    "main": {
-      "title": "The Harvest Festival",
-      "desc": "Find the 3 festival items: Clay Pot, Sugarcane Bundle and Kolam Rice Flour. Found {n} of 3."
-    }
-  },
-  "npcs": {
+   },
+   "npcs": {
     "horse": {
-      "name": "Clay Horse Guardian",
-      "intro": [
-        "Wake up, wanderer. Look around you. The colour is draining from this land.",
-        "The Festival Drum has been broken into five pieces, and one hides in each land. Without the drum, no festival can begin.",
-        "Start with the Village Elder, here in the village. Talk to people by walking up and pressing E."
-      ],
-      "repeat": [
-        "Speak to the Village Elder. And remember, bushes and pots may hide coins. Swing your stick with J."
-      ]
+     "name": "Clay Horse Guardian",
+     "intro": [
+      "Wake up, wanderer. Look around you. The colour is draining from this land.",
+      "The Festival Drum has been broken into five pieces, and one hides in each land. Without the drum, no festival can begin.",
+      "Start with the Village Elder, here in the village. Talk to people by walking up and pressing E."
+     ],
+     "repeat": [
+      "Speak to the Village Elder. And remember, bushes and pots may hide coins. Swing your stick with J."
+     ]
     },
     "elder": {
-      "name": "Village Elder",
-      "start": [
-        "Welcome, traveller. Our harvest festival has been forgotten, and the rice pot will not boil over.",
-        "Three things are needed: a clay pot, a bundle of sugarcane and kolam rice flour. Each lies in a gated area around the village.",
-        "The Kolam Grandmother can help you open the gates."
-      ],
-      "active": [
-        "You have found {n} of the 3 festival items. Keep looking beyond the gates."
-      ],
-      "ready": [
-        "All three items! Wonderful. The arena gate is open now, and the Gloom's crow is waiting there.",
-        "Be brave, wanderer."
-      ],
-      "boss": [
-        "You beat the Grey Crow King! The first piece of the Festival Drum is safe.",
-        "Let me gather the villagers. The Harvest Festival will begin soon."
-      ],
-      "after": [
-        "The festival lives on because of you. The road to the Pasture Forest lies open, wanderer."
-      ]
+     "name": "Village Elder",
+     "start": [
+      "Welcome, traveller. Our harvest festival has been forgotten, and the rice pot will not boil over.",
+      "Three things are needed: a clay pot, a bundle of sugarcane and kolam rice flour. Each lies in a gated area around the village.",
+      "The Kolam Grandmother can help you open the gates."
+     ],
+     "active": [
+      "You have found {n} of the 3 festival items. Keep looking beyond the gates."
+     ],
+     "ready": [
+      "All three items! Wonderful. The arena gate is open now, and the Gloom's crow is waiting there.",
+      "Be brave, wanderer."
+     ],
+     "boss": [
+      "You beat the Grey Crow King! The first piece of the Festival Drum is safe.",
+      "Let me gather the villagers. The Harvest Festival will begin soon."
+     ],
+     "after": [
+      "The festival lives on because of you. The road to the Pasture Forest lies open, wanderer."
+     ]
     },
     "grandmother": {
-      "name": "Kolam Grandmother",
-      "lines": [
-        "Ah, a visitor! A kolam is a pattern drawn in rice flour: one unbroken line, never lifted, never crossing the same path twice.",
-        "Each gate has a kolam stone nearby. Stand near it and press E to draw the pattern, and the gate will open.",
-        "There are harder kolams hidden around the land too. Solve them for a bonus heart."
-      ]
+     "name": "Kolam Grandmother",
+     "lines": [
+      "Ah, a visitor! A kolam is a pattern drawn in rice flour: one unbroken line, never lifted, never crossing the same path twice.",
+      "Each gate has a kolam stone nearby. Stand near it and press E to draw the pattern, and the gate will open.",
+      "There are harder kolams hidden around the land too. Solve them for a bonus heart."
+     ]
+    },
+    "sq1": {
+     "name": "Goatherd",
+     "title": "The Lost Goat",
+     "desc": "Find the goatherd's lost goat.",
+     "itemName": "Lost Goat",
+     "start": [
+      "My goat has slipped away beyond the fields! Could you find her?"
+     ],
+     "active": [
+      "Have you seen my goat anywhere?"
+     ],
+     "done": [
+      "You found her! Thank you, wanderer. Here are a few coins."
+     ],
+     "after": [
+      "She is already nibbling my sleeve again."
+     ],
+     "reward": 15
+    },
+    "sq2": {
+     "name": "Cook",
+     "title": "The Missing Ladle",
+     "desc": "Find the cook's missing ladle.",
+     "itemName": "Missing Ladle",
+     "start": [
+      "I have lost my big ladle, and the festival rice will not stir itself! Please look for it."
+     ],
+     "active": [
+      "Still no sign of my ladle?"
+     ],
+     "done": [
+      "My ladle! You are a wonder. Take these coins."
+     ],
+     "after": [
+      "Now the rice can be stirred properly."
+     ],
+     "reward": 15
     }
+   },
+   "boss": {
+    "name": "Grey Crow King",
+    "down": [
+     "The Grey Crow King tumbles from the sky and scatters into grey dust.",
+     "Something shining clatters to the ground: a piece of the Festival Drum! Return to the Village Elder."
+    ]
+   },
+   "festival": {
+    "elder": "Neighbours, come! The wanderer has saved our harvest!",
+    "lines": [
+     "The clay pot boils over and the whole village cheers! The Harvest Festival is back.",
+     "Colour floods across the Paddy Farmlands.",
+     "You learned the spin attack! Hold the attack button, then let go.",
+     "Your heart grows stronger: +1 heart.",
+     "You hold the first piece of the Festival Drum. One down, four to go.",
+     "The road to the Pasture Forest is open."
+    ],
+    "reward": "spin",
+    "kind": "harvest"
+   }
   },
-  "lands": [
-    "Paddy Farmlands",
-    "Pasture Forest",
-    "Fishing Coast",
-    "Misty Hills",
-    "Sunbaked Wasteland"
-  ]
+  "forest": {
+   "name": "Pasture Forest",
+   "quest": {
+    "title": "The Cattle Festival",
+    "desc": "Find the 3 festival items: {items}. Found {n} of 3."
+   },
+   "items": {
+    "horn_paint": "Horn Paint",
+    "bell_garland": "Bell Garland",
+    "flower_wreath": "Flower Wreath"
+   },
+   "npcs": {
+    "horse": {
+     "name": "Clay Horse Guardian",
+     "intro": [
+      "Well done, wanderer. The first drum piece is safe, and the road has brought us to the Pasture Forest.",
+      "The cattle here have lost their bells and their colour. Find the Herd Elder at the cattle sheds.",
+      "Your new dash will help: press K or Shift to dash through danger."
+     ],
+     "repeat": [
+      "Speak to the Herd Elder. Dash with K or Shift to slip past enemies."
+     ]
+    },
+    "elder": {
+     "name": "Herd Elder",
+     "start": [
+      "The cows stand silent, wanderer. Without painted horns and ringing bells there is no Cattle Festival.",
+      "Three things are needed: horn paint, a bell garland and a flower wreath. They lie beyond the gates.",
+      "The Kolam Grandmother will show you the way."
+     ],
+     "active": [
+      "You have found {n} of the 3 festival items. Keep looking beyond the gates."
+     ],
+     "ready": [
+      "Horn paint, garland and wreath! The tiger's lair is open now. But beware: it is Gloom-touched."
+     ],
+     "boss": [
+      "The tiger is free of the Gloom! Come, let the cattle be painted!"
+     ],
+     "after": [
+      "The cattle are painted and the bells are ringing. The road to the Fishing Coast is open."
+     ]
+    },
+    "grandmother": {
+     "name": "Kolam Grandmother",
+     "lines": [
+      "You are back! The patterns here are harder, with more dots to visit.",
+      "Remember: one line, never lifted, each path once. If you get stuck, undo a step and try the other way round.",
+      "There are tricky kolams hidden in the forest too. Solve them for a bonus heart."
+     ]
+    },
+    "sq1": {
+     "name": "Herdsman",
+     "title": "The Strayed Calf",
+     "desc": "Find the herdsman's strayed calf.",
+     "itemName": "Strayed Calf",
+     "start": [
+      "My calf has wandered off into the forest! Could you find her?"
+     ],
+     "active": [
+      "Any sign of my calf?"
+     ],
+     "done": [
+      "She is safe! Thank you, wanderer. Take these coins."
+     ],
+     "after": [
+      "She is already trying to eat my flower pots."
+     ],
+     "reward": 15
+    },
+    "sq2": {
+     "name": "Bell-maker",
+     "title": "The Lost Bell",
+     "desc": "Find the bell-maker's lost bell.",
+     "itemName": "Lost Bell",
+     "start": [
+      "My best bell fell from the cart somewhere in the forest. Please bring it back."
+     ],
+     "active": [
+      "Have you found my bell yet?"
+     ],
+     "done": [
+      "The bell! I hear it ringing already. Take these coins."
+     ],
+     "after": [
+      "It sounds better than ever."
+     ],
+     "reward": 15
+    }
+   },
+   "boss": {
+    "name": "Gloom-touched Tiger",
+    "down": [
+     "The Gloom-touched Tiger shakes off the grey dust and pads away, free at last.",
+     "A second piece of the Festival Drum lies in the grass. Return to the Herd Elder."
+    ]
+   },
+   "festival": {
+    "elder": "Bring the herd! The wanderer has saved our cattle!",
+    "lines": [
+     "The cattle are painted and belled, and the whole forest rings with joy. The Cattle Festival is back.",
+     "Colour floods across the Pasture Forest.",
+     "You learned to dash! Press K or Shift to dash through enemies with brief invincibility.",
+     "Your heart grows stronger: +1 heart.",
+     "You hold the second piece of the Festival Drum. Two down, three to go.",
+     "The road to the Fishing Coast is open."
+    ],
+    "reward": "dash",
+    "kind": "cattle"
+   }
+  },
+  "coast": {
+   "name": "Fishing Coast",
+   "quest": {
+    "title": "The Sea Blessing",
+    "desc": "Find the 3 festival items: {items}. Found {n} of 3."
+   },
+   "items": {
+    "fishing_net": "Fishing Net",
+    "conch_shell": "Conch Shell",
+    "boat_flags": "Boat Flags"
+   },
+   "npcs": {
+    "horse": {
+     "name": "Clay Horse Guardian",
+     "intro": [
+      "The forest sings again. Now smell the salt: the Fishing Coast lies before you.",
+      "The boats sit silent on the sand. Find the Fisher Elder near the huts.",
+      "After this land you will be able to swim through shallow water."
+     ],
+     "repeat": [
+      "Find the Fisher Elder. Three items, three gates."
+     ]
+    },
+    "elder": {
+     "name": "Fisher Elder",
+     "start": [
+      "The boats sit on the sand with no flags, no nets and no blessing. The sea will not give us fish without the Sea Blessing.",
+      "We need a fishing net, a conch shell and boat flags, hidden beyond the gates."
+     ],
+     "active": [
+      "You have found {n} of the 3 festival items. Keep searching."
+     ],
+     "ready": [
+      "Net, conch and flags! The Giant Iron Crab guards the arena. Mind its claws, wanderer."
+     ],
+     "boss": [
+      "The crab is free of the Gloom! Let us launch the boats!"
+     ],
+     "after": [
+      "The boats are blessed and launched. The road to the Misty Hills lies open."
+     ]
+    },
+    "grandmother": {
+     "name": "Kolam Grandmother",
+     "lines": [
+      "Even by the sea, we draw the kolam at the door each morning. The tide never washes away what the heart remembers.",
+      "These patterns are wider now. Plan your route before you draw."
+     ]
+    },
+    "sq1": {
+     "name": "Boatman",
+     "title": "The Lost Oar",
+     "desc": "Find the boatman's lost oar.",
+     "itemName": "Lost Oar",
+     "start": [
+      "An oar washed away from my boat! Could you find it on the beach?"
+     ],
+     "active": [
+      "Any sign of my oar?"
+     ],
+     "done": [
+      "My oar! Thank you, wanderer. Take these coins."
+     ],
+     "after": [
+      "Now I can row again."
+     ],
+     "reward": 15
+    },
+    "sq2": {
+     "name": "Crab catcher",
+     "title": "The Missing Crab Basket",
+     "desc": "Find the crab catcher's missing basket.",
+     "itemName": "Crab Basket",
+     "start": [
+      "My crab basket has gone missing. I think the tide took it somewhere nearby."
+     ],
+     "active": [
+      "Did you find my basket?"
+     ],
+     "done": [
+      "That is it! Thank you. Take these coins."
+     ],
+     "after": [
+      "Not a single crab inside, but that is how I like it."
+     ],
+     "reward": 15
+    }
+   },
+   "boss": {
+    "name": "Giant Iron Crab",
+    "down": [
+     "The Giant Iron Crab clanks, shivers and crumbles into grey dust.",
+     "A third piece of the Festival Drum lies in the wet sand. Return to the Fisher Elder."
+    ]
+   },
+   "festival": {
+    "elder": "Launch the boats! The wanderer has saved our sea!",
+    "lines": [
+     "The boats are decorated and launched, and the sea answers with a great wave of welcome. The Sea Blessing is back.",
+     "Colour floods across the Fishing Coast.",
+     "You learned to swim! Walk into shallow water to cross it.",
+     "Your heart grows stronger: +1 heart.",
+     "You hold the third piece of the Festival Drum. Three down, two to go.",
+     "The road to the Misty Hills is open."
+    ],
+    "reward": "swim",
+    "kind": "sea"
+   }
+  },
+  "hills": {
+   "name": "Misty Hills",
+   "quest": {
+    "title": "The Festival of Lamps",
+    "desc": "Find the 3 festival items: {items}. Found {n} of 3."
+   },
+   "items": {
+    "oil_lamp": "Oil Lamp",
+    "ghee_jar": "Ghee Jar",
+    "cotton_wick": "Cotton Wick"
+   },
+   "npcs": {
+    "horse": {
+     "name": "Clay Horse Guardian",
+     "intro": [
+      "The sea is blessed. Now climb, wanderer: the Misty Hills are cold and full of fog.",
+      "The Lamp Elder waits near the village. The caves here are dark, so stay close to the light.",
+      "Shallow pools can now be crossed by swimming. Some hide treasure."
+     ],
+     "repeat": [
+      "Find the Lamp Elder. Swim across the pools to reach hidden places."
+     ]
+    },
+    "elder": {
+     "name": "Lamp Elder",
+     "start": [
+      "On the night of the Festival of Lamps, a great lamp is lit on the peak. But our lamp, its ghee and its wick are gone.",
+      "We need an oil lamp, a ghee jar and a cotton wick, hidden beyond the gates."
+     ],
+     "active": [
+      "You have found {n} of the 3 festival items. Keep climbing."
+     ],
+     "ready": [
+      "Lamp, ghee and wick! The Mist Serpent coils in the arena. Take care, wanderer."
+     ],
+     "boss": [
+      "The serpent is free of the Gloom! Come, we light the great lamp!"
+     ],
+     "after": [
+      "The great lamp shines from the peak. The road to the Sunbaked Wasteland is open, but it is a hard road."
+     ]
+    },
+    "grandmother": {
+     "name": "Kolam Grandmother",
+     "lines": [
+      "Up here the kolam dots hide in the mist. Look closely, and the pattern will show itself.",
+      "These puzzles are the hardest yet. Take your time."
+     ]
+    },
+    "sq1": {
+     "name": "Tea picker",
+     "title": "The Missing Tea Basket",
+     "desc": "Find the tea picker's missing basket.",
+     "itemName": "Tea Basket",
+     "start": [
+      "My tea basket rolled down the slope. Could you find it for me?"
+     ],
+     "active": [
+      "Have you seen my basket?"
+     ],
+     "done": [
+      "My basket! Thank you, wanderer. Take these coins."
+     ],
+     "after": [
+      "The tea will be extra sweet this year."
+     ],
+     "reward": 15
+    },
+    "sq2": {
+     "name": "Kite maker",
+     "title": "The Lost Kite",
+     "desc": "Find the kite maker's lost kite.",
+     "itemName": "Lost Kite",
+     "start": [
+      "The wind carried off my best kite! Please look for it on the hills."
+     ],
+     "active": [
+      "Any sign of my kite?"
+     ],
+     "done": [
+      "My kite! Thank you. Take these coins."
+     ],
+     "after": [
+      "It flies better than before."
+     ],
+     "reward": 15
+    }
+   },
+   "boss": {
+    "name": "Mist Serpent",
+    "down": [
+     "The Mist Serpent uncoils, sighs, and drifts apart like morning fog.",
+     "A fourth piece of the Festival Drum lies on the cold stone. Return to the Lamp Elder."
+    ]
+   },
+   "festival": {
+    "elder": "Light the lamps! The wanderer has saved our festival!",
+    "lines": [
+     "The great lamp is lit on the peak, and a hundred small lamps answer in the valley. The Festival of Lamps is back.",
+     "Colour floods across the Misty Hills.",
+     "You received the Lamp! It lights dark places and shows hidden kolam dots.",
+     "Your heart grows stronger: +1 heart.",
+     "You hold the fourth piece of the Festival Drum. Four down, one to go.",
+     "The road to the Sunbaked Wasteland is open."
+    ],
+    "reward": "lamp",
+    "kind": "lamps"
+   }
+  },
+  "waste": {
+   "name": "Sunbaked Wasteland",
+   "quest": {
+    "title": "The First Rain Festival",
+    "desc": "Find the 3 festival items: {items}. Found {n} of 3."
+   },
+   "items": {
+    "parai_skin": "Parai Drum Skin",
+    "rain_stone": "Rain Stone",
+    "water_pot": "Water Pot"
+   },
+   "npcs": {
+    "horse": {
+     "name": "Clay Horse Guardian",
+     "intro": [
+      "Four pieces are yours. Ahead lies the Sunbaked Wasteland, where the Gloom itself waits.",
+      "Nothing has grown here since the rain left. Find the Shrine Elder by the old shrine.",
+      "Your lamp will light the dark shrines and reveal hidden kolam dots."
+     ],
+     "repeat": [
+      "Find the Shrine Elder. The Gloom waits in the arena."
+     ]
+    },
+    "elder": {
+     "name": "Shrine Elder",
+     "start": [
+      "No rain has fallen for years, and the Gloom grows fat on our dust. We must bring back the First Rain Festival.",
+      "Find a parai drum skin, a rain stone and a water pot. Then face the Gloom."
+     ],
+     "active": [
+      "You have found {n} of the 3 festival items. Do not give up."
+     ],
+     "ready": [
+      "Drum skin, rain stone and water pot! The Gloom is waiting in the arena. This is the last fight, wanderer."
+     ],
+     "boss": [
+      "The Gloom is gone! Come, let the First Rain Festival begin!"
+     ],
+     "after": [
+      "The rain has returned. Rebuild the Festival Drum, wanderer, and let all five lands celebrate."
+     ]
+    },
+    "grandmother": {
+     "name": "Kolam Grandmother",
+     "lines": [
+      "This is the last land, and the last patterns. Six dots by six, with loops around the dots.",
+      "Some kolams here are hidden in the dark. Your lamp will bring out their dots."
+     ]
+    },
+    "sq1": {
+     "name": "Gourd seller",
+     "title": "The Lost Water Gourd",
+     "desc": "Find the gourd seller's lost water gourd.",
+     "itemName": "Water Gourd",
+     "start": [
+      "I lost my last water gourd in the dust! Could you find it?"
+     ],
+     "active": [
+      "Have you found my gourd?"
+     ],
+     "done": [
+      "My gourd! Thank you, wanderer. Take these coins."
+     ],
+     "after": [
+      "It holds the sweetest water in the land."
+     ],
+     "reward": 15
+    },
+    "sq2": {
+     "name": "Sandal maker",
+     "title": "The Missing Sandal",
+     "desc": "Find the sandal maker's missing sandal.",
+     "itemName": "Missing Sandal",
+     "start": [
+      "One sandal of a fine pair has gone missing! Please look for it."
+     ],
+     "active": [
+      "Any luck with my sandal?"
+     ],
+     "done": [
+      "The sandal! Thank you. Take these coins."
+     ],
+     "after": [
+      "Now the pair is whole again."
+     ],
+     "reward": 15
+    }
+   },
+   "boss": {
+    "name": "The Gloom",
+    "down": [
+     "The Gloom screams, swirls and scatters into a thousand grains of harmless dust.",
+     "The last piece of the Festival Drum lies in the cracked earth. Return to the Shrine Elder."
+    ]
+   },
+   "festival": {
+    "elder": "The clouds! The wanderer has saved us all!",
+    "lines": [
+     "The drum skin is struck, the rain stone is set, and the water pot fills as clouds gather. The First Rain Festival is back!",
+     "Rain falls on the Sunbaked Wasteland, and colour floods back across the land.",
+     "Your heart grows stronger: +1 heart.",
+     "You hold the fifth and final piece of the Festival Drum. All five pieces are yours!",
+     "Return to the village gate, wanderer. One great celebration awaits."
+    ],
+    "reward": "ending",
+    "kind": "rain"
+   }
+  }
+ }
 }

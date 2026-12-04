@@ -4,8 +4,8 @@ import { analyze, validatePath, vkey, edgeKey } from '../kolam/checker.js';
 // Mouse/touch drag, or arrows (+ Action to place the start). Undo: Z / Backspace / dash. Reset: R.
 const BTN = [['undo', 36], ['reset', 128], ['leave', 220]], BW = 64;
 export class KolamScene {
-  constructor(puzzle, onSolve) {
-    this.puzzle = puzzle; this.onSolve = onSolve; this.a = analyze(puzzle);
+  constructor(puzzle, onSolve, lamp) {
+    this.puzzle = puzzle; this.onSolve = onSolve; this.lamp = !!lamp; this.hidden = !!puzzle.dark && !lamp; this.a = analyze(puzzle);
     this.path = []; this.cursor = this.a.edges[0].a; this.flash = 0; this.flashTo = null; this.solved = 0; this.t = 0; this.drag = false;
     this.cell = Math.min(36, Math.floor(92 / (Math.max(puzzle.cols, puzzle.rows) - 1)));
     this.ox = Math.round(W / 2 - (puzzle.cols - 1) * this.cell / 2); this.oy = Math.round(86 - (puzzle.rows - 1) * this.cell / 2);
@@ -62,11 +62,12 @@ export class KolamScene {
   }
   line(c, pts, col, w) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => { const [x, y] = this.pos(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); }
   draw(r, game) {
-    const c = r.ctx, u = game.text.ui.kolam;
+    const c = r.ctx, u = game.text.ui.kolam, puzzle = this.puzzle;
     c.fillStyle = '#000b'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#2a1f3d'; c.fillRect(20, 8, W - 40, H - 16); c.strokeStyle = '#d9b05a'; c.lineWidth = 2; c.strokeRect(21, 9, W - 42, H - 18);
     r.text(u.title, 30, 22, '#d9b05a'); r.text(u.hint, 30, 34, '#c8c0d8');
-    for (const e of this.a.edges) this.line(c, [e.a, e.b], '#5a4a78', 2);
+    if (!this.hidden) for (const e of this.a.edges) this.line(c, [e.a, e.b], puzzle.dark ? '#9a8ad8' : '#5a4a78', 2); // dark kolams only show their paths with the lamp
+    else r.text(u.dark, 30, 46, '#9ec8f0');
     const col = this.solved ? '#f2c230' : this.flash > 0 ? '#e03a4a' : '#f4f0e0';
     if (this.path.length > 1) this.line(c, this.path, col, 4);
     if (this.flash > 0 && this.flashTo) this.line(c, [this.end(), this.flashTo], '#e03a4a', 2);

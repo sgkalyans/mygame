@@ -4,6 +4,7 @@ import { AudioEngine } from './audio.js';
 import { loadSettings } from './systems/settings.js';
 import { TitleScene } from './scenes/title.js';
 import { WorldScene } from './scenes/world.js';
+import { LAND_IDS } from './systems/lands.js';
 
 const canvas = document.getElementById('game');
 const game = { renderer: new Renderer(canvas), input: new Input(), audio: new AudioEngine(), settings: loadSettings(), scenes: [], debug: false, fps: 0, playTime: 0, slot: 1 };
@@ -12,9 +13,17 @@ game.push = s => { game.scenes.push(s); s.enter?.(game); };
 game.pop = () => { const s = game.scenes.pop(); s?.leave?.(game); return s; };
 game.text = await (await fetch('data/dialogue.json')).json();
 game.kolams = await (await fetch('data/kolams.json')).json();
-game.map = await (await fetch('data/lands/paddy.json')).json();
+game.lands = {}; for (const id of LAND_IDS) game.lands[id] = await (await fetch(`data/lands/${id}.json`)).json();
 game.audio.setVolumes(game.settings.music, game.settings.sound); game.renderer.shakeOn = game.settings.shake;
-game.startWorld = (slot, saved, look) => { game.scenes.length = 0; game.slot = slot; game.playTime = saved ? saved.playTime : 0; game.player = null; game.push(new WorldScene(game.map, saved, look)); };
+game.startWorld = (slot, saved, look, carry) => {
+  const land = saved ? saved.state.land : carry ? carry.land : 0;
+  game.scenes.length = 0; game.slot = slot; game.playTime = saved ? saved.playTime : game.playTime || 0; game.player = null; game.map = game.lands[LAND_IDS[land]];
+  game.push(new WorldScene(game.map, saved, look, carry));
+};
+game.nextLand = () => { // after a festival, walk the road to the next land (keeps hearts, coins, abilities)
+  const st = game.state; if (st.land >= 4) return;
+  game.startWorld(game.slot, null, st.look, { hearts: st.maxHearts, maxHearts: st.maxHearts, coins: st.coins, abilities: st.abilities, landsRestored: st.landsRestored, drumPieces: st.drumPieces, look: st.look, land: st.land + 1, finaleReady: false });
+};
 game.toTitle = () => { game.scenes.length = 0; game.renderer.sweepX = null; game.push(new TitleScene()); };
 addEventListener('keydown', () => game.audio.resume()); addEventListener('pointerdown', () => game.audio.resume());
 game.toTitle();
