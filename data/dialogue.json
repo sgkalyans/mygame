@@ -22,7 +22,15 @@
     "gateOpens": "The kolam is complete. The gate swings open!",
     "bonusHeart": "A hard kolam, solved! You feel stronger: +1 heart.",
     "already": "This kolam is already complete.",
-    "kolamStone": "Kolam stone"
+    "kolamStone": "Kolam stone",
+    "bossName": "Grey Crow King",
+    "defeat": [
+      "You collapse... and wake at the village gate, rested and whole. The Gloom is not done with you yet."
+    ],
+    "bossDown": [
+      "The Grey Crow King tumbles from the sky and scatters into grey dust.",
+      "Something shining clatters to the ground: a piece of the Festival Drum! Return to the Village Elder."
+    ]
   },
   "items": {
     "clay_pot": "Clay Pot",
@@ -60,6 +68,10 @@
       "ready": [
         "All three items! Wonderful. The arena gate is open now, and the Gloom's crow is waiting there.",
         "Be brave, wanderer."
+      ],
+      "boss": [
+        "You beat the Grey Crow King! The first piece of the Festival Drum is safe.",
+        "Let me gather the villagers. The Harvest Festival will begin soon."
       ]
     },
     "grandmother": {
