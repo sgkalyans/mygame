@@ -40,12 +40,12 @@ export class CrowKing {
     if (this.state === 'dive') {
       if (this.phase === 'fly') { // leap to the marked spot, invulnerable in the air
         const k = 1 - Math.max(0, this.t) / 0.45; this.x = this.from.x + (this.target.x - 16 - this.from.x) * k; this.y = this.from.y + (this.target.y - 16 - this.from.y) * k;
-        if (this.t <= 0) { this.phase = 'land'; if (Math.hypot(p.x + 8 - this.cx(), p.y + 10 - this.cy()) < 30) hurtPlayer(scene, game, 1, this.cx(), this.cy()); scene.spark(this.cx(), this.cy() + 8); this.state = 'rest'; this.t = REC.dive; }
+        if (this.t <= 0) { this.phase = 'land'; if (Math.hypot(p.x + 8 - this.cx(), p.y + 10 - this.cy()) < 30) hurtPlayer(scene, game, 1, this.cx(), this.cy()); scene.spark(this.cx(), this.cy() + 8); game.audio.sfx('thud'); game.renderer.shake(4, 0.3); this.state = 'rest'; this.t = REC.dive; }
       }
       return;
     }
     if (this.state === 'volley') {
-      if (!this.fired) { this.fired = true; const base = Math.atan2(this.target.y - this.cy(), this.target.x - this.cx());
+      if (!this.fired) { this.fired = true; game.audio.sfx('whoosh'); const base = Math.atan2(this.target.y - this.cy(), this.target.x - this.cx());
         for (let i = -2; i <= 2; i++) { const a = base + i * 0.27; scene.projectiles.push({ x: this.cx() - 3, y: this.cy() - 3, vx: Math.cos(a) * 95, vy: Math.sin(a) * 95, life: 3 }); } }
       if (this.t <= 0) { this.state = 'rest'; this.t = REC.volley; }
       return;

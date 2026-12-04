@@ -30,7 +30,47 @@
     "bossDown": [
       "The Grey Crow King tumbles from the sky and scatters into grey dust.",
       "Something shining clatters to the ground: a piece of the Festival Drum! Return to the Village Elder."
-    ]
+    ],
+    "title": "The Five Lands",
+    "pressAny": "Press any key",
+    "continue": "Continue",
+    "newGame": "New Game",
+    "settings": "Settings",
+    "chooseSlot": "Choose a save slot",
+    "slot": "Slot {n}",
+    "empty": "Empty",
+    "slotInfo": "Slot {n}: {lands}/5 lands  {time}",
+    "chooseLook": "Choose your wanderer",
+    "boy": "Boy",
+    "girl": "Girl",
+    "map": "Map",
+    "saveQuit": "Save and Quit",
+    "saved": "Saved",
+    "drumPieces": "Drum pieces: {n}/5",
+    "locked": "Locked",
+    "here": "You are here",
+    "settingsTitle": "Settings",
+    "music": "Music volume: {v}",
+    "sound": "Sound volume: {v}",
+    "shake": "Screen shake: {v}",
+    "textSpeed": "Text speed: {v}",
+    "rhythm": "Rhythm bonus: {v}",
+    "on": "On",
+    "off": "Off",
+    "speeds": [
+      "Slow",
+      "Normal",
+      "Fast"
+    ],
+    "festival": [
+      "The clay pot boils over and the whole village cheers! The Harvest Festival is back.",
+      "Colour floods across the Paddy Farmlands.",
+      "You learned the spin attack! Hold the attack button, then let go.",
+      "Your heart grows stronger: +1 heart.",
+      "You hold the first piece of the Festival Drum. One down, four to go.",
+      "The road to the Pasture Forest is open, but that adventure is still to come."
+    ],
+    "festivalElder": "Neighbours, come! The wanderer has saved our harvest!"
   },
   "items": {
     "clay_pot": "Clay Pot",
@@ -72,6 +112,9 @@
       "boss": [
         "You beat the Grey Crow King! The first piece of the Festival Drum is safe.",
         "Let me gather the villagers. The Harvest Festival will begin soon."
+      ],
+      "after": [
+        "The festival lives on because of you. The road to the Pasture Forest lies open, wanderer."
       ]
     },
     "grandmother": {
@@ -82,5 +125,12 @@
         "There are harder kolams hidden around the land too. Solve them for a bonus heart."
       ]
     }
-  }
+  },
+  "lands": [
+    "Paddy Farmlands",
+    "Pasture Forest",
+    "Fishing Coast",
+    "Misty Hills",
+    "Sunbaked Wasteland"
+  ]
 }

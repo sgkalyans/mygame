@@ -14,6 +14,10 @@ export class Input {
     addEventListener('blur', () => this.down.clear());
     this._initTouch();
   }
+  // Taps/clicks in game coordinates (for menus). Read input.tap during update.
+  attach(canvas, W, H) {
+    canvas.addEventListener('pointerdown', e => { const r = canvas.getBoundingClientRect(); this._tap = { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; });
+  }
   _initTouch() {
     const stick = document.getElementById('stick'), knob = document.getElementById('knob');
     if (!stick) return;
@@ -38,6 +42,7 @@ export class Input {
   _pad() { const p = (navigator.getGamepads?.() || []).find(Boolean); return p || null; }
   // Call once per fixed update.
   update() {
+    this.tap = this._tap || null; this._tap = null;
     this.prev = this.cur; const c = {};
     const kd = n => KEYS[n].some(k => this.down.has(k));
     let x = (kd('right') ? 1 : 0) - (kd('left') ? 1 : 0), y = (kd('down') ? 1 : 0) - (kd('up') ? 1 : 0);

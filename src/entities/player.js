@@ -5,7 +5,7 @@ const SWING = 0.18, COMBO_WINDOW = 0.5, SPIN_HOLD = 0.6, SPIN_TIME = 0.3;
 export class Player {
   constructor(x, y) {
     this.x = x; this.y = y; this.w = 10; this.h = 10; this.ox = 3; this.oy = 6; this.face = { x: 0, y: 1 };
-    this.attackT = 0; this.combo = 0; this.comboT = 0; this.swingId = 0; this.holdT = 0; this.spinT = 0; this.invuln = 0; this.kx = 0; this.ky = 0;
+    this.look = 'boy'; this.attackT = 0; this.combo = 0; this.comboT = 0; this.swingId = 0; this.holdT = 0; this.spinT = 0; this.invuln = 0; this.kx = 0; this.ky = 0;
   }
   get hurtBox() { return { x: this.x + 4, y: this.y + 4, w: 8, h: 11 }; }
   get dmg() { return this.spinT > 0 ? 1 : this.combo === 3 ? 2 : 1; }
@@ -51,6 +51,8 @@ export class Player {
     r.rect(this.x + 3, this.y + 14, 10, 2, '#0004');
     r.rect(this.x + 4, this.y + 2, 8, 12, this.charged ? '#fff3b0' : '#e8b040'); // body (glows when the spin is charged)
     r.rect(this.x + 5, this.y, 6, 5, '#8a5a3a');
+    if (this.look === 'girl') { r.rect(this.x + 4, this.y - 1, 8, 3, '#2a1a1a'); r.rect(this.x + 11, this.y + 2, 2, 8, '#2a1a1a'); r.rect(this.x + 4, this.y + 11, 8, 3, '#c0392b'); } // hair braid, red wrap
+    else r.rect(this.x + 5, this.y - 1, 6, 2, '#2a1a1a'); // short hair
     r.rect(this.x + 7 + Math.sign(this.face.x) * 2, this.y + 6 + Math.sign(this.face.y) * 2, 2, 2, '#fff');
     if (this.spinT > 0) { // stick sweeping round the wanderer
       const a = (SPIN_TIME - this.spinT) / SPIN_TIME * Math.PI * 4, cx = this.x + 8, cy = this.y + 10;

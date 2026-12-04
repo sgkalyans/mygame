@@ -12,7 +12,7 @@ export class KolamScene {
   }
   pos(v) { return [this.ox + v[0] * this.cell, this.oy + v[1] * this.cell]; }
   enter(game) {
-    this.canvas = game.renderer.canvas;
+    this.canvas = game.renderer.canvas; this.audio = game.audio;
     const pt = e => { const r = this.canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
     this.h = {
       down: e => { const [x, y] = pt(e); if (this.solved) return; if (this.button(x, y, game)) return; this.drag = true; this.pointer(x, y, true); },
@@ -41,8 +41,8 @@ export class KolamScene {
     if (!nb) return;
     const used = new Set(); for (let i = 0; i + 1 < this.path.length; i++) used.add(edgeKey(this.path[i], this.path[i + 1]));
     if (this.path.length > 1 && edgeKey(this.path[this.path.length - 2], e) === k) { this.path.pop(); return; }
-    if (used.has(k)) { this.flash = 0.35; this.flashTo = v; return; }
-    this.path.push(v);
+    if (used.has(k)) { this.flash = 0.35; this.flashTo = v; this.audio?.sfx('bad'); return; }
+    this.path.push(v); this.audio?.sfx('chalk');
     if (validatePath(this.puzzle, this.path).complete) this.solved = 0.001;
   }
   undo() { if (!this.solved) this.path.pop(); if (this.path.length) this.cursor = this.end(); }

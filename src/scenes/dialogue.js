@@ -1,6 +1,7 @@
 import { W, H } from '../renderer.js';
+import { TEXT_CPS } from '../systems/settings.js';
 // A dialogue box on top of the world. Action types out faster, then advances.
-const CPS = 40, MAXW = 284;
+const MAXW = 284;
 export class DialogueScene {
   constructor(name, lines, onEnd) { this.name = name; this.lines = lines; this.i = 0; this.t = 0; this.onEnd = onEnd; this.wrapped = null; }
   wrap(ctx, text) {
@@ -9,7 +10,7 @@ export class DialogueScene {
     if (cur) out.push(cur); return out;
   }
   update(dt, game) {
-    this.t += dt * CPS;
+    this.t += dt * TEXT_CPS[game.settings.textSpeed];
     if (!game.input.pressed('action') && !game.input.pressed('attack')) return;
     const len = this.lines[this.i].length;
     if (this.t < len) this.t = len;

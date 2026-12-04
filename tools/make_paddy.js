@@ -48,6 +48,7 @@ const enemies = [
   { kind: 'imp', x: 4, y: 33 }, { kind: 'imp', x: 16, y: 27 }, { kind: 'crow', x: 16, y: 32 },
   { kind: 'imp', x: 26, y: 5 }, { kind: 'imp', x: 48, y: 6 }, { kind: 'crow', x: 36, y: 8 }, { kind: 'imp', x: 66, y: 6 }, { kind: 'crow', x: 70, y: 8 }, { kind: 'imp', x: 26, y: 30 }];
 const boss = { x: 72, y: 17 };
+const zones = [{ id: 'paddy terraces', x0: 0, y0: 0, x1: 19, y1: 11 }, { id: 'temple pond', x0: 0, y0: 24, x1: 19, y1: 35 }, { id: 'sugarcane grove', x0: 40, y0: 24, x1: 59, y1: 35 }, { id: 'arena', x0: 60, y0: 12, x1: 79, y1: 23 }];
 for (const e of enemies) if ('bp'.includes(g[e.y][e.x])) set(e.x, e.y, '.');
 for (let y = 15; y <= 19; y++) for (let x = 26; x <= 31; x++) if (g[y][x] !== 'h') set(x, y, ',');
 for (const n of npcs) set(n.x, n.y, ',');
@@ -63,5 +64,5 @@ for (const o of [...npcs, ...items, ...kolams, ...enemies, boss]) { if (solid(g[
 const closed = c => '#TfhG~B'.includes(c); const s2 = new Set([spawn.x + ',' + spawn.y]), q2 = [[spawn.x, spawn.y]];
 while (q2.length) { const [x, y] = q2.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H || closed(g[ny][nx]) || s2.has(nx + ',' + ny)) continue; s2.add(nx + ',' + ny); q2.push([nx, ny]); } }
 for (const [n, [x, y]] of Object.entries(targets)) if (s2.has(x + ',' + y)) throw new Error(n + ' reachable with gates closed');
-fs.writeFileSync(__dirname + '/../data/lands/paddy.json', JSON.stringify({ name: 'Paddy Farmlands', w: W, h: H, spawn, areas: targets, npcs, items, kolams, enemies, boss, rows: g.map(r => r.join('')) }, null, 0).replace(/","/g, '",\n"'));
+fs.writeFileSync(__dirname + '/../data/lands/paddy.json', JSON.stringify({ name: 'Paddy Farmlands', w: W, h: H, spawn, areas: targets, npcs, items, kolams, enemies, boss, zones, rows: g.map(r => r.join('')) }, null, 0).replace(/","/g, '",\n"'));
 console.log('ok, reachable tiles:', seen.size);

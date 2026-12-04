@@ -9,6 +9,7 @@ export function questList(game) {
 export function elderLines(game) {
   const st = game.state, d = game.text.npcs.elder, n = st.found.length;
   if (st.quests.main === 'none') { st.quests.main = 'active'; return d.start; }
+  if (st.restored) return d.after;
   if (st.bossDefeated) { st.quests.main = 'done'; return d.boss; }
   if (n >= 3) { st.quests.main = 'done'; return d.ready; }
   return d.active.map(l => fill(l, { n }));
