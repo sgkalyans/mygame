@@ -96,7 +96,10 @@ export class WorldScene {
   nearestNpc(p) {
     const f = Math.abs(p.face.x) > Math.abs(p.face.y) ? { x: Math.sign(p.face.x), y: 0 } : { x: 0, y: Math.sign(p.face.y) || 1 };
     const cx = p.x + 8 + f.x * 12, cy = p.y + 10 + f.y * 12;
-    return this.npcs.find(n => Math.abs(n.x + 8 - cx) < 14 && Math.abs(n.y + 8 - cy) < 14);
+    const ahead = this.npcs.find(n => Math.abs(n.x + 8 - cx) < 14 && Math.abs(n.y + 8 - cy) < 14);
+    if (ahead) return ahead; // otherwise the closest one within reach, whichever way you face
+    let best = null, bd = 26; for (const n of this.npcs) { const d = Math.hypot(n.x + 8 - (p.x + 8), n.y + 8 - (p.y + 10)); if (d < bd) { bd = d; best = n; } }
+    return best;
   }
   collect(game, it) {
     const st = game.state, ui = game.text.ui;
