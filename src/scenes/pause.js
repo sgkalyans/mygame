@@ -5,6 +5,7 @@ import { HelpScene } from './help.js';
 import { questList, fill } from '../systems/quests.js';
 // Pause menu: Resume, Quest Log, Map, Settings, Save and Quit.
 export class PauseScene {
+  noHud = true; // hide the web overlays
   constructor(world) { this.world = world; this.view = 'menu'; }
   enter(game) {
     const u = game.text.ui;

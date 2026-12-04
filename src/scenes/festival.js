@@ -1,11 +1,13 @@
 import { W, H, TILE } from '../renderer.js';
 import { DialogueScene } from './dialogue.js';
 import { drawCentre } from './centres.js';
+import { RestoredScene } from './restored.js';
 // Festival cutscene (one look per land): villagers gather round the centrepiece, it bursts into life,
 // and colour sweeps back across the screen. Then the rewards: heart, drum piece and the land's new ability.
 const SARI = ['#c0392b', '#2f8a5a', '#d9a020', '#3a78b8', '#a04a9a', '#e07a2a'];
 const BURST = { harvest: ['#fff'], cattle: ['#f06a8a', '#f2c230', '#3a9ad8', '#fff'], sea: ['#8cd0f0', '#fff', '#e0603a'], lamps: ['#f2c230', '#ffe9a0', '#fff'], rain: ['#8cc0e8', '#fff'] };
 export class FestivalScene {
+  noHud = true; // hide the web overlays
   constructor(world) { this.world = world; this.t = 0; this.petals = []; this.foam = []; this.done = false; this.cue = {}; }
   enter(game) {
     const w = this.world, p = w.player, c = w.map.center; this.kind = w.T.festival.kind; this.pot = { x: c.x * TILE, y: c.y * TILE };
@@ -31,7 +33,7 @@ export class FestivalScene {
       st.restored = true; st.landsRestored = st.land + 1; st.drumPieces = st.land + 1; st.maxHearts = Math.min(8, st.maxHearts + 1); st.hearts = st.maxHearts; st.quests.main = 'done';
       if (st.abilities[F.reward] !== undefined) st.abilities[F.reward] = true; else if (F.reward === 'ending') st.finaleReady = true;
       game.renderer.sweep = null; w.camTarget = null; game.audio.sfx('chime');
-      game.push(new DialogueScene(null, F.lines, g => { g.pop(); w.save(g); }));
+      game.push(new DialogueScene(null, F.lines, g => { g.pop(); w.save(g); g.push(new RestoredScene(w)); }));
     }
   }
   centre(r, t) { drawCentre(r, this.kind, this.pot.x, this.pot.y, t); }

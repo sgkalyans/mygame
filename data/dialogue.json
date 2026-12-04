@@ -131,9 +131,9 @@
    "no": "not yet"
   },
   "touch": {
-   "hit": "Hit",
+   "hit": "Strike",
    "dash": "Dash",
-   "talk": "Talk",
+   "talk": "Action",
    "pause": "Menu"
   },
   "howToPlay": "How to Play",
@@ -176,9 +176,9 @@
    "talk": "E: Talk",
    "kolam": "E: Draw the kolam",
    "play": "E: Play pallanguzhi",
-   "talkTouch": "Tap Talk",
-   "kolamTouch": "Tap Talk to draw the kolam",
-   "playTouch": "Tap Talk to play"
+   "talkTouch": "Action: Talk",
+   "kolamTouch": "Action: Draw the kolam",
+   "playTouch": "Action: Play pallanguzhi"
   },
   "hud": {
    "items": "Festival items"
@@ -200,9 +200,9 @@
      "Joystick"
     ],
     [
-     "Hit (hold and let go to spin)",
+     "Strike with stick (hold and let go to spin)",
      "J or Space",
-     "Hit"
+     "Strike"
     ],
     [
      "Dash (once learned)",
@@ -212,11 +212,11 @@
     [
      "Talk, open a gate, play",
      "E or Enter",
-     "Talk"
+     "Action"
     ],
     [
      "Draw a kolam",
-     "Drag dot to dot, or arrows",
+     "Click and drag dot to dot",
      "Drag dot to dot"
     ],
     [
@@ -238,6 +238,12 @@
     "The game saves when you enter a new area, and plays offline once loaded."
    ],
    "loading": "Loading..."
+  },
+  "restored": {
+   "title": "{name} restored",
+   "body": "The festival is done and colour is back across {name}. Follow the road at the edge of the land to reach the next one.",
+   "finale": "The festival is done and colour is back across {name}. Go back to the clay horse guardian for the final celebration.",
+   "keep": "Keep exploring"
   }
  },
  "land": {

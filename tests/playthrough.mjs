@@ -75,6 +75,7 @@ const t = await open(); const res = await t.page.evaluate(async () => {
       const el = w.npcs.find(n => n.id === 'elder'); near(el); g.player.invuln = 0; w.talk(g, el); advance();
       r.festivalOn = top().constructor.name;
       for (let i = 0; i < 60 * 12 && top().constructor.name === 'FestivalScene'; i++) top().update(DT, g); advance();
+      if (top().constructor.name === 'RestoredScene') { r.restoredCard = document.getElementById('endTitle').textContent; mock.P.add('action'); top().t = 1; top().update(DT, g); mock.P.clear(); } // the land-restored card
       r.after = { restored: st.restored, lands: st.landsRestored, drum: st.drumPieces, maxHearts: st.maxHearts, abilities: { ...st.abilities }, finale: !!st.finaleReady };
       // save/load roundtrip
       w.save(g); const raw = JSON.parse(localStorage.getItem('fiveLands.save.1')); r.saveLand = raw.state.land; r.saveRestored = raw.state.restored;
@@ -93,7 +94,7 @@ const t = await open(); const res = await t.page.evaluate(async () => {
     g.input = real; return out;
 }); let bad = 0; const fail = m => { console.log('FAIL', m); bad++; };
 res.forEach((r, i) => { console.log(JSON.stringify(r));
-  if (r.fail || !r.kolamsOk || r.sq !== 2 || r.found !== 3 || !r.bossWon || !r.after?.restored || !r.champion || !r.champPayOk || r.champFail) fail('land ' + (i + 1) + ' incomplete'); });
+  if (r.fail || !r.kolamsOk || r.sq !== 2 || r.found !== 3 || !r.bossWon || !r.after?.restored || !r.champion || !r.champPayOk || r.champFail || !/restored/.test(r.restoredCard || '')) fail('land ' + (i + 1) + ' incomplete'); });
 if (res.length !== 5) fail('expected 5 lands, got ' + res.length);
 else { const [a, b, c, d, e] = res; const abil = x => Object.entries(x.after.abilities).filter(([, v]) => v).map(([k]) => k).join(',');
   if (abil(a) !== 'spin' || abil(b) !== 'spin,dash' || abil(c) !== 'spin,dash,swim' || abil(d) !== 'spin,dash,swim,lamp') fail('ability order');

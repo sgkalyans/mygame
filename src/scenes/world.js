@@ -18,7 +18,6 @@ import { LEVELS, LAPSE } from '../pallanguzhi/rules.js';
 import { elderLines, sideQuestLines, fill } from '../systems/quests.js';
 import { LAND_IDS } from '../systems/lands.js';
 import { writeSlot, snapshot } from '../systems/save.js';
-import { saveSettings } from '../systems/settings.js';
 
 const newState = look => ({ hearts: 3, maxHearts: 3, coins: 0, found: [], solved: [], quests: { main: 'none' }, sq: {}, sqGot: {}, metHorse: false,
   abilities: { spin: false, dash: false, swim: false, lamp: false }, bossStarted: false, bossDefeated: false, restored: false, landsRestored: 0, drumPieces: 0, look, land: 0, champions: {}, goldenStick: false, ended: false, kolamsDone: 0 });
@@ -116,8 +115,9 @@ export class WorldScene {
     this.time += dt; game.playTime += dt; if (this.savedT > 0) this.savedT -= dt; if (this.bannerT > 0) this.bannerT -= dt;
     const p = this.player, st = game.state, inp = game.input; this.roadOpen = st.restored;
     game.audio.setMusic(st.bossStarted && !st.bossDefeated ? 'battle' : st.restored ? 'full' : 'drone', this.map.id);
-    const tp = inp.tap, sb = this.soundBox; if (inp.pressed('mute') || (tp && sb && tp.x >= sb.x && tp.x <= sb.x + sb.w && tp.y >= sb.y && tp.y <= sb.y + sb.h)) { game.settings.muted = !game.settings.muted; game.audio.setMuted(game.settings.muted); saveSettings(game.settings); }
+    if (inp.pressed('mute')) game.toggleMute();
     if (inp.pressed('pause')) { game.push(new PauseScene(this)); return; }
+    this.hint = this.hintText(game);
     if (this.respawnT > 0) { this.respawnT -= dt; if (this.respawnT <= 0) respawn(this, game); return; }
     p.update(dt, inp, this, st.abilities);
     if (p.justDashed) { p.justDashed = false; game.audio.sfx('whoosh'); }
@@ -184,8 +184,10 @@ export class WorldScene {
     g.globalCompositeOperation = 'destination-out'; const gr = g.createRadialGradient(px, py, rad * 0.3, px, py, rad); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     r.ctx.drawImage(o, 0, 0);
   }
-  pill(x, y, w, h = 11) { const c = this.player && this.ctxR; c.fillStyle = 'rgba(20,12,6,0.68)'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, h / 2) : c.rect(x, y, w, h); c.fill(); }
-  heart(c, x, y, on) { c.fillStyle = on ? '#e0413a' : '#5b4f47'; c.fillRect(x, y, 2, 2); c.fillRect(x + 4, y, 2, 2); c.fillRect(x - 1, y + 1, 8, 2); c.fillRect(x, y + 3, 6, 1); c.fillRect(x + 1, y + 4, 4, 1); c.fillRect(x + 2, y + 5, 2, 1); }
+  hintText(game) { // "E: Talk" beside people and kolam stones
+    const n = !this.respawnT && this.nearestNpc(this.player), h = game.text.ui.hint; if (!n || (n.kind === 'kolam' && n.solved)) return '';
+    return h[(n.kind === 'kolam' ? 'kolam' : n.kind === 'champion' ? 'play' : 'talk') + (game.input.touch ? 'Touch' : '')];
+  }
   // Does this character have something new to say? Shown as a bobbing "!" above them.
   alert(n, st) {
     if (n.id === 'elder') return st.quests.main === 'none' || (st.found.length >= 3 && !st.bossStarted && !st.bossDefeated) || (st.bossDefeated && !st.restored);
@@ -193,18 +195,12 @@ export class WorldScene {
     if (n.id === 'horse') return !st.metHorse || (st.finaleReady && !st.ended);
     return false;
   }
+  // Hearts, items, coins, hint and sound are web overlays (src/ui.js). The canvas keeps the dash meter, boss bar and banners.
   hud(r, st, game) {
-    const c = r.ctx, b = this.boss, p = this.player, ui = game.text.ui; this.ctxR = c; c.font = '8px monospace';
-    this.pill(4, 3, 8 + st.maxHearts * 9); for (let i = 0; i < st.maxHearts; i++) this.heart(c, 9 + i * 9, 5, i < st.hearts);
+    const c = r.ctx, b = this.boss, p = this.player; c.font = '8px monospace';
     if (st.abilities.dash) { c.fillStyle = '#4a3a50'; c.fillRect(6, 16, 30, 3); c.fillStyle = '#9ec8f0'; c.fillRect(6, 16, 30 * (1 - Math.max(0, p.dashCd)), 3); }
-    const lab = ui.hud.items, lw = c.measureText(lab).width, pw = lw + 52, px = (W - pw) / 2; this.pill(px, 3, pw);
-    r.text(lab, px + 8, 11, '#fffaf0'); for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(px + lw + 17 + i * 12, 8.5, 4, 0, 7); c.fillStyle = i < st.found.length ? '#f2b632' : 'rgba(0,0,0,0)'; c.fill(); c.strokeStyle = '#f2b632'; c.lineWidth = 1.5; c.stroke(); }
     if (b && b.state !== 'sleep' && !b.dead) { c.fillStyle = '#000a'; c.fillRect(100, 18, 120, 8); c.fillStyle = '#e03a4a'; c.fillRect(101, 19, 118 * b.hp / b.maxHp, 6); r.text(this.T.boss.name, 100, 36); }
-    this.pill(W - 46, 3, 42); c.fillStyle = '#f2c230'; c.fillRect(W - 41, 5.5, 6, 6); r.text(String(st.coins).padStart(3, '0'), W - 31, 11, '#fffaf0');
-    const snd = game.settings.muted ? ui.sound.off : ui.sound.on, sw = c.measureText(snd).width + 10; this.soundBox = { x: W - sw - 4, y: 17, w: sw, h: 11 }; this.pill(W - sw - 4, 17, sw); r.text(snd, W - sw + 1, 25, '#d8d0e8');
-    const hn = game.scenes[game.scenes.length - 1] === this && !this.respawnT && this.nearestNpc(p); // "E: Talk" hint beside people and stones
-    if (hn && !(hn.kind === 'kolam' && hn.solved)) { const touch = game.input.touch, k = hn.kind === 'kolam' ? 'kolam' : hn.kind === 'champion' ? 'play' : 'talk', t = ui.hint[k + (touch ? 'Touch' : '')], tw = c.measureText(t).width + 14; this.pill((W - tw) / 2, H - 70, tw, 12); r.text(t, (W - tw) / 2 + 7, H - 61, '#fffaf0'); }
-    if (this.savedT > 0) r.text(game.text.ui.saved, W - 36, H - 6, '#d9b05a');
+    if (this.savedT > 0) r.text(game.text.ui.saved, 6, 34, '#fff3b0');
     if (this.bannerT > 0) { c.font = 'bold 12px monospace'; c.fillStyle = `rgba(255,255,255,${Math.min(1, this.bannerT)})`; const t = fill(game.text.ui.landIntro, { n: st.land + 1, name: this.T.name }); c.fillText(t, (W - c.measureText(t).width) / 2, 60); }
     if (this.carry && this.time < 0.8) { c.fillStyle = `rgba(0,0,0,${1 - this.time / 0.8})`; c.fillRect(0, 0, W, H); }
   }

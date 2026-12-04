@@ -4,6 +4,7 @@ import { saveSettings } from '../systems/settings.js';
 import { fill } from '../systems/quests.js';
 // Music and sound volume, screen shake, text speed, rhythm bonus.
 export class SettingsScene {
+  noHud = true; // hide the web overlays
   enter(game) {
     const s = game.settings, u = game.text.ui, apply = () => { game.audio.setVolumes(s.music, s.sound); game.renderer.shakeOn = s.shake; saveSettings(s); };
     const step = (k, d) => { s[k] = Math.max(0, Math.min(10, s[k] + d)); apply(); game.audio.sfx('blip'); };

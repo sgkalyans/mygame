@@ -20,24 +20,34 @@ canvas{touch-action:none;display:block;image-rendering:pixelated;position:absolu
 #info>div{background:var(--panel);border-radius:12px;padding:16px 18px}#info h2{font-size:22px;margin-bottom:8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--soft)}
 ul{margin:0;padding-left:20px;font-size:14px}li{margin:4px 0}
-#touch{position:fixed;inset:0;pointer-events:none;display:none}
-#touch>div{touch-action:none;position:absolute;pointer-events:auto;border-radius:50%;background:#fff3;border:2px solid #fff6;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 14px sans-serif;user-select:none}
-#stick{left:4vmin;bottom:4vmin;width:28vmin;height:28vmin}
-#knob{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#fff8;left:8vmin;top:8vmin}
-#btnA{right:4vmin;bottom:14vmin;width:16vmin;height:16vmin}
-#btnB{right:22vmin;bottom:6vmin;width:14vmin;height:14vmin}
-#btnX{right:4vmin;bottom:32vmin;width:12vmin;height:12vmin}
-#btnP{right:2vmin;top:2vmin;width:10vmin;height:10vmin;font-size:9px!important}
-/* phones and tablets: the game takes the whole screen and the page text is hidden */
-@media (pointer:coarse){#touch{display:block}#head,#pGoal,#info{display:none}.wrap{max-width:none;padding:0}#frame{position:fixed;inset:0;padding:0;border-radius:0;background:#1b1530}#screen{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}canvas{width:auto;height:auto}}
+#touch{display:none;user-select:none;-webkit-user-select:none}
+#touch>div,#pbtns>div{touch-action:none;display:flex;align-items:center;justify-content:center;font:bold 14px sans-serif;color:#fff}
+#stick{position:relative;width:132px;height:132px;border-radius:50%;background:rgba(42,20,8,.25);border:3px solid var(--frame)}
+#knob{position:absolute;width:54px;height:54px;border-radius:50%;background:var(--frame);left:50%;top:50%;margin:-27px 0 0 -27px}
+#touch #pbtns{display:grid;grid-template-columns:repeat(2,72px);gap:12px;flex:none}#touch #stick{flex:none}#pbtns>div{width:72px;height:72px;border-radius:50%;background:var(--frame);font-size:13px}#btnX{background:#2a160b!important;border:3px solid var(--frame)}
+/* phones in portrait: the page stays, with the controls under the game (like the prototype) */
+@media (pointer:coarse) and (orientation:portrait){#touch{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px}}
+/* phones and tablets in landscape: the game takes the whole screen with the controls over it */
+@media (pointer:coarse) and (orientation:landscape){
+ #head,#pGoal,#info{display:none}.wrap{max-width:none;padding:0}#frame{position:fixed;inset:0;padding:0;border-radius:0;background:#1b1530}#screen{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}canvas{width:auto;height:auto}
+ #touch{display:block;position:fixed;inset:0;pointer-events:none}#touch #pbtns{display:contents;position:static;border:0;background:none}
+ #touch>div,#pbtns>div{position:absolute;pointer-events:auto;border-radius:50%;background:#fff3;border:2px solid #fff6}
+ #touch #stick{left:4vmin;bottom:4vmin;width:28vmin;height:28vmin;margin:0}#touch #knob{width:12vmin;height:12vmin;margin:-6vmin 0 0 -6vmin;background:#fff8}
+ #touch #btnA{right:4vmin;bottom:14vmin;width:16vmin;height:16vmin}#touch #btnB{right:22vmin;bottom:6vmin;width:14vmin;height:14vmin}#touch #btnX{right:4vmin;bottom:32vmin;width:12vmin;height:12vmin;background:#fff3!important}#touch #btnP{right:2vmin;top:2vmin;width:10vmin;height:10vmin;font-size:9px}
+}
 </style>
 <meta name="theme-color" content="#1b1530"></head><body>
 <div class="wrap">
 <div id="head"><h1 id="pTitle"></h1><p id="pSub"></p></div>
 <p id="pGoal"></p>
-<div id="frame"><div id="screen"><canvas id="game"></canvas></div></div>
+<div id="frame"><div id="screen"><canvas id="game"></canvas>
+<div id="hud"><div class="pill"><span class="hearts" id="hearts"></span></div><div class="pills"><div class="pill" id="coins"></div><div class="pill"><span id="itemsLabel"></span><span class="slots" id="slots"><b></b><b></b><b></b></span></div></div></div>
+<div class="pill" id="hint"></div><button id="mute"></button>
+<div id="kolam"><div class="kcard"><h2 id="kname"></h2><p id="kstat"></p><svg id="ksvg"></svg><div class="kbtns"><button class="btn alt" id="kundo"></button><button class="btn alt" id="kreset"></button><button class="btn" id="kclose"></button></div></div></div>
+<div id="end"><div class="kcard"><h2 id="endTitle"></h2><p id="endBody"></p><div class="kbtns"><button class="btn" id="endGo"></button></div></div></div>
+<div id="dlg"><div class="who" id="who"></div><div id="txt"></div><span class="more"></span></div></div></div>
+<div id="touch"><div id="stick"><div id="knob"></div></div><div id="pbtns"><div id="btnX"></div><div id="btnA"></div><div id="btnB"></div><div id="btnP"></div></div></div>
 <div id="info"><div id="pHow"></div><div id="pAbout"></div></div>
 </div>
-<div id="touch"><div id="stick"><div id="knob"></div></div><div id="btnA"></div><div id="btnB"></div><div id="btnX"></div><div id="btnP"></div></div>
 <script type="module" src="src/main.js"></script>
 </body></html>

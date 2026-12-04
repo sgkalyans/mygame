@@ -39,6 +39,27 @@ export class Enemy {
   draw(r, time) {
     const { x, y } = this, hit = this.flash > 0, wob = Math.sin(time * 5 + this.seed) * 1;
     r.rect(x + 3, y + 14, 10, 2, '#0004');
+    if (this.kind === 'imp') { // grey imp with little horns and pale eyes
+      const c = hit ? '#fffaf0' : '#6e6a78', sx = x + 8, sy = y + 15, w = Math.round(wob);
+      r.rect(sx - 5, sy - 10 + w, 10, 9, c); r.rect(sx - 6, sy - 8 + w, 12, 5, c); r.rect(sx - 4, sy - 12 + w, 2, 2, c); r.rect(sx + 2, sy - 13 + w, 2, 3, c);
+      r.rect(sx - 3, sy - 7 + w, 2, 2, '#f6f0dc'); r.rect(sx + 1, sy - 7 + w, 2, 2, '#f6f0dc'); r.rect(sx - 2, sy - 6 + w, 1, 1, '#1a1020'); r.rect(sx + 2, sy - 6 + w, 1, 1, '#1a1020');
+    } else if (this.kind === 'bat') {
+      if (d < 110 && d > 4) { const w = Math.sin(this.age * 6 + this.seed) * 55, s = DEF.bat.speed; this.move((dx / d * s - dy / d * w) * dt, (dy / d * s + dx / d * w) * dt, scene); }
+    } else {
+      if (this.state === 'idle') { if (d < 100) { this.state = 'tell'; this.t = 0.55; } }
+      else if (this.state === 'tell') { if (this.t <= 0) { this.state = 'dive'; this.t = 0.45; this.dir = { x: dx / d, y: dy / d }; } }
+      else if (this.state === 'dive') {
+        const blocked = this.move(this.dir.x * DEF.crow.speed * dt, this.dir.y * DEF.crow.speed * dt, scene);
+        if (touchesPlayer(scene, this.hurtBox())) hurtPlayer(scene, game, 1, this.x + 8, this.y + 8);
+        if (this.t <= 0 || blocked) { this.state = 'recover'; this.t = 1.0; }
+      } else if (this.state === 'recover' && this.t <= 0) this.state = 'idle';
+      return;
+    }
+    if (touchesPlayer(scene, this.hurtBox())) hurtPlayer(scene, game, 1, this.x + 8, this.y + 8);
+  }
+  draw(r, time) {
+    const { x, y } = this, hit = this.flash > 0, wob = Math.sin(time * 5 + this.seed) * 1;
+    r.rect(x + 3, y + 14, 10, 2, '#0004');
     if (this.kind === 'imp') {
       const c = hit ? '#fff' : '#8a8a96';
       r.rect(x + 3, y + 5 + wob, 10, 9, c); r.rect(x + 2, y + 2 + wob, 3, 4, c); r.rect(x + 11, y + 2 + wob, 3, 4, c);

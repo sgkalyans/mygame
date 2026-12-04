@@ -64,11 +64,13 @@ export class Player {
     if (this.invuln > 0 && this.dashT <= 0 && Math.floor(this.invuln * 12) % 2) return; // blink while invincible
     r.rect(this.x + 3, this.y + 14, 10, 2, '#0004');
     if (this.inWater) { r.rect(this.x + 1, this.y + 12, 14, 3, 'rgba(255,255,255,0.7)'); r.rect(this.x + 3, this.y + 14, 10, 2, 'rgba(120,190,230,0.9)'); }
+    const c = r.ctx, hx = this.x + 8 - r.cam.x, hy = this.y + 8 - r.cam.y, base = Math.atan2(Math.sign(this.face.y), Math.sign(this.face.x)), col = this.gold ? '#f2c230' : '#7a4a22';
+    const stick = (a, len, arc) => { c.strokeStyle = col; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx + Math.cos(a) * len, hy + Math.sin(a) * len); c.stroke();
+      if (arc) { c.strokeStyle = 'rgba(255,250,240,0.7)'; c.lineWidth = 1; c.beginPath(); c.arc(hx, hy, len + 1, base - 1.2, a); c.stroke(); } };
+    const swing = this.attackT > 0, big = this.combo === 3, len = big ? 17 : 13, a = swing ? base - 1.2 + (1 - this.attackT / SWING) * 2.4 : base + 0.6, up = this.face.y < 0 && !this.face.x;
+    if (this.spinT > 0) { const k = (SPIN_TIME - this.spinT) / SPIN_TIME * Math.PI * 4; for (let i = 0; i < 2; i++) stick(k + i * Math.PI, 22, false); c.strokeStyle = 'rgba(255,250,240,0.6)'; c.lineWidth = 1; c.beginPath(); c.arc(hx, hy, 22, k, k + 2); c.stroke(); }
+    else if (up) stick(a, len, swing);
     person(r, this.x, this.y, { ...OUTFIT[this.look], top: this.charged ? '#fff3b0' : OUTFIT[this.look].top }, this.face, this.moving, this.anim || 0); // glows when the spin is charged
-    if (this.gold) r.rect(this.x + 13, this.y + 3, 2, 10, '#f2c230'); // golden stick carried at the side
-    if (this.spinT > 0) { // stick sweeping round the wanderer
-      const a = (SPIN_TIME - this.spinT) / SPIN_TIME * Math.PI * 4, cx = this.x + 8, cy = this.y + 10;
-      for (let i = 0; i < 4; i++) { const b = a + i * Math.PI / 2; r.rect(cx + Math.cos(b) * 20 - 3, cy + Math.sin(b) * 20 - 3, 6, 6, this.gold ? '#f2c230' : '#d9c08a'); }
-    } else { const s = this.strikeBox; if (s) r.rect(s.x + 3, s.y + 3, s.w - 6, s.h - 6, this.combo === 3 ? '#ffe9a0' : this.gold ? '#f2c230' : '#d9c08a'); }
+    if (this.spinT <= 0 && !up) stick(a, len, swing);
   }
 }

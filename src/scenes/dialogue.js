@@ -11,20 +11,12 @@ export class DialogueScene {
   }
   update(dt, game) {
     this.t += dt * TEXT_CPS[game.settings.textSpeed];
-    if (!game.input.pressed('action') && !game.input.pressed('attack')) return;
+    if (!game.input.pressed('action') && !game.input.pressed('attack') && !game.input.tap) return;
     const len = this.lines[this.i].length;
     if (this.t < len) this.t = len;
     else if (++this.i >= this.lines.length) { game.pop(); this.onEnd?.(game); } else { this.t = 0; this.wrapped = null; }
   }
-  draw(r) {
-    if (this.i >= this.lines.length) return;
-    const c = r.ctx, line = this.lines[this.i];
-    this.wrapped ??= this.wrap(c, line);
-    const bx = 8, by = H - 62, bw = W - 16, bh = 54;
-    c.fillStyle = '#1b1530'; c.fillRect(bx, by, bw, bh); c.strokeStyle = '#d9b05a'; c.lineWidth = 2; c.strokeRect(bx + 1, by + 1, bw - 2, bh - 2);
-    if (this.name) { c.fillStyle = '#d9b05a'; c.fillRect(bx + 8, by - 6, c.measureText(this.name).width + 8, 12); r.text(this.name, bx + 12, by + 3, '#1b1530'); }
-    let left = Math.floor(this.t), y = by + 18;
-    for (const l of this.wrapped) { if (left <= 0) break; r.text(l.slice(0, left), bx + 10, y); left -= l.length + 1; y += 11; }
-    if (this.t >= line.length && (Math.floor(this.t / 12) % 2)) r.text('v', bx + bw - 14, by + bh - 8, '#d9b05a');
-  }
+  // The box itself is a web overlay (src/ui.js); this supplies what it shows.
+  dialogue() { const line = this.lines[Math.min(this.i, this.lines.length - 1)] || '', n = Math.floor(this.t); return { who: this.name, text: line.slice(0, n), done: n >= line.length }; }
+  draw() {}
 }

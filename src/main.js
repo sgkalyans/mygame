@@ -6,6 +6,7 @@ import { TitleScene } from './scenes/title.js';
 import { WorldScene } from './scenes/world.js';
 import { LAND_IDS } from './systems/lands.js';
 import { buildPage } from './page.js';
+import { initUi } from './ui.js';
 
 const canvas = document.getElementById('game');
 const game = { renderer: new Renderer(canvas), input: new Input(), audio: new AudioEngine(), settings: loadSettings(), scenes: [], debug: false, fps: 0, playTime: 0, slot: 1 };
@@ -15,7 +16,7 @@ game.pop = () => { const s = game.scenes.pop(); s?.leave?.(game); return s; };
 game.text = await (await fetch('data/dialogue.json')).json();
 game.kolams = await (await fetch('data/kolams.json')).json();
 game.lands = {}; for (const id of LAND_IDS) game.lands[id] = await (await fetch(`data/lands/${id}.json`)).json();
-buildPage(game.text.ui);
+buildPage(game.text.ui); initUi(game);
 for (const [id, k] of [['btnA', 'hit'], ['btnB', 'dash'], ['btnX', 'talk'], ['btnP', 'pause']]) document.getElementById(id).textContent = game.text.ui.touch[k]; // touch button labels come from the text file
 game.audio.muted = game.settings.muted; game.audio.setVolumes(game.settings.music, game.settings.sound); game.renderer.shakeOn = game.settings.shake;
 game.startWorld = (slot, saved, look, carry) => {
@@ -46,6 +47,7 @@ function frame(now) {
   game.renderer.tick(dt); game.renderer.begin();
   let from = game.scenes.length - 1; while (from > 0 && !game.scenes[from].opaque) from--; // skip scenes hidden under a full-screen one
   for (let i = from; i < game.scenes.length; i++) game.scenes[i].draw(game.renderer, game);
+  game.ui.frame();
   const pf = game.perf, work = performance.now() - t0; pf.n++; pf.work += work; pf.maxWork = Math.max(pf.maxWork, work); pf.gap += dt * 1000; pf.maxGap = Math.max(pf.maxGap, dt * 1000); if (dt > 0.0251) pf.slow++; if (pf.workSamples.length < 4000) pf.workSamples.push(work);
   frames++; fpsT += dt; if (fpsT >= 1) { game.fps = frames; frames = 0; fpsT = 0; }
   if (game.debug) { const r = game.renderer, p = game.player; r.text(`FPS ${game.fps} work ${(game.perf.work / Math.max(1, game.perf.n)).toFixed(1)}ms` + (p ? ` pos ${p.x | 0},${p.y | 0}` : ''), 4, 22, '#ff0'); }

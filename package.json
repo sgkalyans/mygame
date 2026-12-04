@@ -8,6 +8,7 @@
     "generate": "node tools/make_kolams.mjs && node tools/make_lands.js && node tools/make_sw.js",
     "check": "node tools/check_kolams.mjs && node tests/rules.mjs",
     "test:playthrough": "node tests/playthrough.mjs",
+    "test:portrait": "node tests/portrait.mjs",
     "test:touch": "node tests/touch.mjs",
     "test:offline": "node tests/offline.mjs",
     "test:perf": "node tests/perf.mjs",

@@ -9,8 +9,8 @@ export class Renderer {
   }
   resize() {
     const st = this.canvas.style;
-    if (!matchMedia('(pointer:coarse)').matches) { st.width = st.height = st.left = st.top = st.margin = st.inset = ''; return; } // desktop: the page frame sizes the canvas (CSS)
-    const s = Math.max(1, Math.min(innerWidth / W, innerHeight / H)), k = s >= 2 ? Math.floor(s) : s; // phones: crisp integer scale when possible
+    if (!matchMedia('(pointer:coarse) and (orientation:landscape)').matches) { st.width = st.height = st.left = st.top = st.margin = st.inset = ''; return; } // desktop and portrait phones: the page frame sizes the canvas (CSS)
+    const s = Math.max(1, Math.min(innerWidth / W, innerHeight / H)), k = s >= 2 ? Math.floor(s) : s; // phones in landscape: crisp integer scale when possible
     st.inset = 'auto'; st.margin = '0'; st.width = W * k + 'px'; st.height = H * k + 'px'; st.left = (innerWidth - W * k) / 2 + 'px'; st.top = (innerHeight - H * k) / 2 + 'px';
   }
   follow(tx, ty, mapW, mapH) { // camera follows target, clamped to map edges
