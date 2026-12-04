@@ -18,7 +18,9 @@
    "leave": "Leave (Esc)",
    "solved": "Kolam complete!",
    "start": "Press E to start (or drag from a dot).",
-   "dark": "The pattern is hidden in the dark. A lamp would show it."
+   "dark": "The pattern is hidden in the dark. A lamp would show it.",
+   "stuck": "Stuck! No strokes left from this dot. Undo or start over.",
+   "count": "{n} of {m} strokes drawn."
   },
   "gateOpens": "The kolam is complete. The gate swings open!",
   "bonusHeart": "A hard kolam, solved! You feel stronger: +1 heart.",
@@ -47,7 +49,10 @@
   "here": "You are here",
   "settingsTitle": "Settings",
   "music": "Music volume: {v}",
-  "sound": "Sound volume: {v}",
+  "sound": {
+   "on": "Sound on (M)",
+   "off": "Sound off (M)"
+  },
   "shake": "Screen shake: {v}",
   "textSpeed": "Text speed: {v}",
   "rhythm": "Rhythm bonus: {v}",
@@ -138,11 +143,11 @@
    "next": "E or tap: next page",
    "close": "E or tap: close",
    "goal": [
-    "Your aim: rebuild the Festival Drum. Its five pieces are hidden, one in each of five lands.",
+    "A wanderer wakes at the village gate. The Gloom has stolen the colour from the lands, and the Festival Drum lies broken in five pieces, one hidden in each land.",
     "In every land:",
-    "1. Talk to the Village Elder (orange robe) in the village.",
+    "1. Talk to the Village Elder (white robe, gold shawl).",
     "2. Walk up to a kolam stone and solve it: draw one line over every path. This opens a gate.",
-    "3. Find the 3 festival items beyond the gates. Ask villagers for side quests too.",
+    "3. Find the 3 festival items beyond the gates. Villagers with a ! have side quests.",
     "4. When all 3 are found, the boss arena opens. Beat the boss.",
     "5. Talk to the Elder again to start the festival."
    ],
@@ -166,6 +171,73 @@
     "Break bushes and pots for coins and hearts. Hit in time with the drum beat for a bonus. The game saves when you enter a new area."
    ],
    "controls": "Controls"
+  },
+  "hint": {
+   "talk": "E: Talk",
+   "kolam": "E: Draw the kolam",
+   "play": "E: Play pallanguzhi",
+   "talkTouch": "Tap Talk",
+   "kolamTouch": "Tap Talk to draw the kolam",
+   "playTouch": "Tap Talk to play"
+  },
+  "hud": {
+   "items": "Festival items"
+  },
+  "page": {
+   "title": "The Five Lands",
+   "sub": "A top-down adventure for ages 10 and up",
+   "goal": "A wanderer wakes at the village gate. The Gloom has stolen the colour from five lands, and the Festival Drum lies broken in five pieces. Talk to the Village Elder, find the festival items, draw kolams to open gates, beat the boss and bring back each festival.",
+   "howTitle": "How to play",
+   "cols": [
+    "Action",
+    "Keyboard",
+    "Touch"
+   ],
+   "rows": [
+    [
+     "Move",
+     "WASD or arrows",
+     "Joystick"
+    ],
+    [
+     "Hit (hold and let go to spin)",
+     "J or Space",
+     "Hit"
+    ],
+    [
+     "Dash (once learned)",
+     "K or Shift",
+     "Dash"
+    ],
+    [
+     "Talk, open a gate, play",
+     "E or Enter",
+     "Talk"
+    ],
+    [
+     "Draw a kolam",
+     "Drag dot to dot, or arrows",
+     "Drag dot to dot"
+    ],
+    [
+     "Pause, map, save",
+     "Esc",
+     "Menu"
+    ],
+    [
+     "Sound on or off",
+     "M",
+     "Sound button"
+    ]
+   ],
+   "aboutTitle": "In the game",
+   "about": [
+    "Five lands in order: Paddy Farmlands, Pasture Forest, Fishing Coast, Misty Hills and Sunbaked Wasteland.",
+    "Each land has a village, three gated areas, a boss and a festival.",
+    "Optional: side quests, bonus kolams, and a pallanguzhi champion in every village. Beat all five for a golden stick.",
+    "The game saves when you enter a new area, and plays offline once loaded."
+   ],
+   "loading": "Loading..."
   }
  },
  "land": {

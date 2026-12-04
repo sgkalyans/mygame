@@ -60,22 +60,27 @@ export class KolamScene {
     if (!best) return;
     if (this.path.length) this.step(best); else this.cursor = best;
   }
-  line(c, pts, col, w) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => { const [x, y] = this.pos(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); }
+  line(c, pts, col, w, dash) { c.setLineDash(dash || []); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => { const [x, y] = this.pos(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.setLineDash([]); }
   draw(r, game) {
     const c = r.ctx, u = game.text.ui.kolam, puzzle = this.puzzle;
     c.fillStyle = '#000b'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#2a1f3d'; c.fillRect(20, 8, W - 40, H - 16); c.strokeStyle = '#d9b05a'; c.lineWidth = 2; c.strokeRect(21, 9, W - 42, H - 18);
-    r.text(u.title, 30, 22, '#d9b05a'); r.text(u.hint, 30, 34, '#c8c0d8');
-    if (!this.hidden) for (const e of this.a.edges) this.line(c, [e.a, e.b], puzzle.dark ? '#9a8ad8' : '#5a4a78', 2); // dark kolams only show their paths with the lamp
+    c.fillStyle = '#7a2f14'; c.fillRect(20, 8, W - 40, H - 16); c.strokeStyle = '#d9b05a'; c.lineWidth = 2; c.strokeRect(21, 9, W - 42, H - 18); // terracotta floor with a rice-flour dot grid
+    c.fillStyle = 'rgba(255,250,240,0.12)'; for (let x = 26; x < W - 24; x += 8) for (let y = 14; y < H - 10; y += 8) c.fillRect(x, y, 1, 1);
+    r.text(u.title, 30, 22, '#f2c230'); r.text(u.hint, 30, 34, '#fff3dc');
+    const used = new Set(); for (let i = 0; i + 1 < this.path.length; i++) used.add(edgeKey(this.path[i], this.path[i + 1]));
+    if (!this.hidden) for (const e of this.a.edges) { if (!used.has(edgeKey(e.a, e.b))) this.line(c, [e.a, e.b], puzzle.dark ? 'rgba(190,170,255,0.7)' : 'rgba(255,250,240,0.4)', 2, [1, 5]); } // dotted guide on strokes still to draw
     else r.text(u.dark, 30, 46, '#9ec8f0');
-    const col = this.solved ? '#f2c230' : this.flash > 0 ? '#e03a4a' : '#f4f0e0';
-    if (this.path.length > 1) this.line(c, this.path, col, 4);
+    const col = this.solved ? '#f2c230' : this.flash > 0 ? '#e03a4a' : '#fffaf0';
+    if (this.path.length > 1) this.line(c, this.path, col, 5);
     if (this.flash > 0 && this.flashTo) this.line(c, [this.end(), this.flashTo], '#e03a4a', 2);
-    for (const n of this.a.adj.values()) { const [x, y] = this.pos(n.p); c.fillStyle = '#f4f0e0'; c.fillRect(x - 2, y - 2, 5, 5); }
+    for (const n of this.a.adj.values()) { const [x, y] = this.pos(n.p); c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
     const cur = this.path.length ? this.end() : this.cursor, [cx, cy] = this.pos(cur);
-    if (!this.solved) { c.strokeStyle = '#f2c230'; c.lineWidth = 1; const s = 5 + (Math.sin(this.t * 6) > 0 ? 1 : 0); c.strokeRect(cx - s + 0.5, cy - s + 0.5, s * 2, s * 2); }
-    for (const [name, bx] of BTN) { c.fillStyle = '#4a3a68'; c.fillRect(bx, H - 22, BW, 12); r.text(u[name], bx + 6, H - 13); }
+    if (!this.solved) { c.fillStyle = '#f2c230'; c.beginPath(); c.arc(cx, cy, 5 + (Math.sin(this.t * 6) > 0 ? 1 : 0), 0, 7); c.fill(); }
+    for (const [name, bx] of BTN) { c.fillStyle = '#4a2a18'; c.fillRect(bx, H - 22, BW, 12); c.strokeStyle = '#f2c230'; c.lineWidth = 1; c.strokeRect(bx + 0.5, H - 21.5, BW - 1, 11); r.text(u[name], bx + 6, H - 13, '#fff3dc'); }
+    const stuck = this.path.length && !this.solved && !this.a.adj.get(vkey(...this.end())).n.some(nb => !used.has(nb.k));
     if (this.solved) r.text(u.solved, W / 2 - 40, H - 40, '#f2c230');
+    else if (stuck) r.text(u.stuck, 30, H - 30, '#ffb0a0');
     else if (!this.path.length) r.text(u.start, 30, H - 30, '#9ec8f0');
+    else r.text(u.count.replace('{n}', used.size).replace('{m}', this.a.edges.length), 30, H - 30, '#fff3dc');
   }
 }

@@ -49,7 +49,8 @@ export class AudioEngine {
   }
   resume() { if (this.init() && this.ctx.state === 'suspended') this.ctx.resume(); }
   setVolumes(music, sound) { this.vol = { music, sound }; this.applyVolumes(); }
-  applyVolumes() { if (!this.ctx) return; this.musicBus.gain.value = this.vol.music / 10 * 0.8; this.sfxBus.gain.value = this.vol.sound / 10; this.master.gain.value = 0.8; }
+  applyVolumes() { if (!this.ctx) return; this.musicBus.gain.value = this.vol.music / 10 * 0.8; this.sfxBus.gain.value = this.vol.sound / 10; this.master.gain.value = this.muted ? 0 : 0.8; }
+  setMuted(m) { this.muted = m; this.applyVolumes(); }
   setMusic(mode, theme = 'paddy') { if (mode === this.mode && theme === this.theme) return; this.mode = mode; this.theme = theme; this.applyMode(); }
   applyMode() { if (!this.ctx) return; this.droneGain.gain.setTargetAtTime({ off: 0, drone: 0.1, full: 0.05, battle: 0.07 }[this.mode], this.ctx.currentTime, 0.3); }
   get rhythmic() { return this.mode === 'full' || this.mode === 'battle'; }

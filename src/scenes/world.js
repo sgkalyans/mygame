@@ -7,6 +7,7 @@ import { Enemy } from '../entities/enemy.js';
 import { Boss } from '../entities/boss.js';
 import { BREAKABLE, PAL, drawTile, drawObject, drawPickup, drawItem } from '../systems/tiles.js';
 import { Npc } from '../entities/npc.js';
+import { setEnv } from '../systems/art.js';
 import { DialogueScene } from './dialogue.js';
 import { PauseScene } from './pause.js';
 import { KolamScene } from './kolam.js';
@@ -17,6 +18,7 @@ import { LEVELS, LAPSE } from '../pallanguzhi/rules.js';
 import { elderLines, sideQuestLines, fill } from '../systems/quests.js';
 import { LAND_IDS } from '../systems/lands.js';
 import { writeSlot, snapshot } from '../systems/save.js';
+import { saveSettings } from '../systems/settings.js';
 
 const newState = look => ({ hearts: 3, maxHearts: 3, coins: 0, found: [], solved: [], quests: { main: 'none' }, sq: {}, sqGot: {}, metHorse: false,
   abilities: { spin: false, dash: false, swim: false, lamp: false }, bossStarted: false, bossDefeated: false, restored: false, landsRestored: 0, drumPieces: 0, look, land: 0, champions: {}, goldenStick: false, ended: false, kolamsDone: 0 });
@@ -114,6 +116,7 @@ export class WorldScene {
     this.time += dt; game.playTime += dt; if (this.savedT > 0) this.savedT -= dt; if (this.bannerT > 0) this.bannerT -= dt;
     const p = this.player, st = game.state, inp = game.input; this.roadOpen = st.restored;
     game.audio.setMusic(st.bossStarted && !st.bossDefeated ? 'battle' : st.restored ? 'full' : 'drone', this.map.id);
+    const tp = inp.tap, sb = this.soundBox; if (inp.pressed('mute') || (tp && sb && tp.x >= sb.x && tp.x <= sb.x + sb.w && tp.y >= sb.y && tp.y <= sb.y + sb.h)) { game.settings.muted = !game.settings.muted; game.audio.setMuted(game.settings.muted); saveSettings(game.settings); }
     if (inp.pressed('pause')) { game.push(new PauseScene(this)); return; }
     if (this.respawnT > 0) { this.respawnT -= dt; if (this.respawnT <= 0) respawn(this, game); return; }
     p.update(dt, inp, this, st.abilities);
@@ -155,6 +158,7 @@ export class WorldScene {
   draw(r, game) {
     const { map, tiles, pal } = this, p = this.player, st = game.state, ct = this.camTarget || { x: p.x + 8, y: p.y + 8 };
     r.follow(ct.x, ct.y, map.w * TILE, map.h * TILE);
+    setEnv(this.time, tiles);
     const x0 = Math.max(0, (r.cam.x / TILE) | 0), y0 = Math.max(0, (r.cam.y / TILE) | 0);
     for (let y = y0; y <= Math.min(map.h - 1, y0 + H / TILE + 1); y++)
       for (let x = x0; x <= Math.min(map.w - 1, x0 + W / TILE + 1); x++) drawTile(r, tiles[y][x], x, y, pal, st.restored);
@@ -162,7 +166,7 @@ export class WorldScene {
     for (const k of this.pickups) drawPickup(r, k, this.time);
     for (const it of this.items) drawItem(r, it, this.time);
     for (const it of this.sqItems) if (st.sq[it.id] === 'active' && !st.sqGot[it.id]) drawItem(r, it, this.time, true);
-    for (const n of this.npcs) n.draw(r);
+    for (const n of this.npcs) { n.draw(r, this.time); if (this.alert(n, st)) { const by = n.y - 15 + Math.sin(this.time * 5) * 1.5; r.rect(n.x + 7, by, 2, 5, '#f2b632'); r.rect(n.x + 7, by + 7, 2, 2, '#f2b632'); } }
     for (const e of this.enemies) e.draw(r, this.time);
     if (!this.boss.dead) this.boss.draw(r, this.time);
     for (const f of this.projectiles) { r.rect(f.x, f.y, 6, 6, '#2a2a34'); r.rect(f.x + 1, f.y + 1, 3, 3, '#8a8a96'); }
@@ -180,13 +184,26 @@ export class WorldScene {
     g.globalCompositeOperation = 'destination-out'; const gr = g.createRadialGradient(px, py, rad * 0.3, px, py, rad); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     r.ctx.drawImage(o, 0, 0);
   }
+  pill(x, y, w, h = 11) { const c = this.player && this.ctxR; c.fillStyle = 'rgba(20,12,6,0.68)'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, h / 2) : c.rect(x, y, w, h); c.fill(); }
+  heart(c, x, y, on) { c.fillStyle = on ? '#e0413a' : '#5b4f47'; c.fillRect(x, y, 2, 2); c.fillRect(x + 4, y, 2, 2); c.fillRect(x - 1, y + 1, 8, 2); c.fillRect(x, y + 3, 6, 1); c.fillRect(x + 1, y + 4, 4, 1); c.fillRect(x + 2, y + 5, 2, 1); }
+  // Does this character have something new to say? Shown as a bobbing "!" above them.
+  alert(n, st) {
+    if (n.id === 'elder') return st.quests.main === 'none' || (st.found.length >= 3 && !st.bossStarted && !st.bossDefeated) || (st.bossDefeated && !st.restored);
+    if (n.kind === 'villager') return !st.sq[n.id] || (st.sq[n.id] === 'active' && st.sqGot[n.id]);
+    if (n.id === 'horse') return !st.metHorse || (st.finaleReady && !st.ended);
+    return false;
+  }
   hud(r, st, game) {
-    const c = r.ctx, b = this.boss, p = this.player;
-    for (let i = 0; i < st.maxHearts; i++) { c.fillStyle = i < st.hearts ? '#e03a4a' : '#4a3a50'; c.fillRect(4 + i * 10, 4, 8, 7); }
-    if (st.abilities.dash) { c.fillStyle = '#4a3a50'; c.fillRect(4, 14, 30, 3); c.fillStyle = '#9ec8f0'; c.fillRect(4, 14, 30 * (1 - Math.max(0, p.dashCd)), 3); }
+    const c = r.ctx, b = this.boss, p = this.player, ui = game.text.ui; this.ctxR = c; c.font = '8px monospace';
+    this.pill(4, 3, 8 + st.maxHearts * 9); for (let i = 0; i < st.maxHearts; i++) this.heart(c, 9 + i * 9, 5, i < st.hearts);
+    if (st.abilities.dash) { c.fillStyle = '#4a3a50'; c.fillRect(6, 16, 30, 3); c.fillStyle = '#9ec8f0'; c.fillRect(6, 16, 30 * (1 - Math.max(0, p.dashCd)), 3); }
+    const lab = ui.hud.items, lw = c.measureText(lab).width, pw = lw + 52, px = (W - pw) / 2; this.pill(px, 3, pw);
+    r.text(lab, px + 8, 11, '#fffaf0'); for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(px + lw + 17 + i * 12, 8.5, 4, 0, 7); c.fillStyle = i < st.found.length ? '#f2b632' : 'rgba(0,0,0,0)'; c.fill(); c.strokeStyle = '#f2b632'; c.lineWidth = 1.5; c.stroke(); }
     if (b && b.state !== 'sleep' && !b.dead) { c.fillStyle = '#000a'; c.fillRect(100, 18, 120, 8); c.fillStyle = '#e03a4a'; c.fillRect(101, 19, 118 * b.hp / b.maxHp, 6); r.text(this.T.boss.name, 100, 36); }
-    c.fillStyle = '#f2c230'; c.fillRect(W - 40, 4, 7, 7); r.text(String(st.coins).padStart(3, '0'), W - 30, 11);
-    for (let i = 0; i < 3; i++) { c.fillStyle = i < st.found.length ? '#f2c230' : '#4a3a50'; c.fillRect(W / 2 - 20 + i * 14, 4, 10, 10); }
+    this.pill(W - 46, 3, 42); c.fillStyle = '#f2c230'; c.fillRect(W - 41, 5.5, 6, 6); r.text(String(st.coins).padStart(3, '0'), W - 31, 11, '#fffaf0');
+    const snd = game.settings.muted ? ui.sound.off : ui.sound.on, sw = c.measureText(snd).width + 10; this.soundBox = { x: W - sw - 4, y: 17, w: sw, h: 11 }; this.pill(W - sw - 4, 17, sw); r.text(snd, W - sw + 1, 25, '#d8d0e8');
+    const hn = game.scenes[game.scenes.length - 1] === this && !this.respawnT && this.nearestNpc(p); // "E: Talk" hint beside people and stones
+    if (hn && !(hn.kind === 'kolam' && hn.solved)) { const touch = game.input.touch, k = hn.kind === 'kolam' ? 'kolam' : hn.kind === 'champion' ? 'play' : 'talk', t = ui.hint[k + (touch ? 'Touch' : '')], tw = c.measureText(t).width + 14; this.pill((W - tw) / 2, H - 70, tw, 12); r.text(t, (W - tw) / 2 + 7, H - 61, '#fffaf0'); }
     if (this.savedT > 0) r.text(game.text.ui.saved, W - 36, H - 6, '#d9b05a');
     if (this.bannerT > 0) { c.font = 'bold 12px monospace'; c.fillStyle = `rgba(255,255,255,${Math.min(1, this.bannerT)})`; const t = fill(game.text.ui.landIntro, { n: st.land + 1, name: this.T.name }); c.fillText(t, (W - c.measureText(t).width) / 2, 60); }
     if (this.carry && this.time < 0.8) { c.fillStyle = `rgba(0,0,0,${1 - this.time / 0.8})`; c.fillRect(0, 0, W, H); }

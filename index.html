@@ -2,24 +2,42 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>The Five Lands</title>
-<meta name="theme-color" content="#1b1530"><meta name="description" content="A top-down adventure across five lands to rebuild the Festival Drum.">
+<meta name="description" content="A top-down adventure across five lands to rebuild the Festival Drum.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Five Lands">
 <style>
-html,body{margin:0;height:100%;background:#1b1530;overflow:hidden;touch-action:none}
-canvas{display:block;margin:auto;image-rendering:pixelated;position:absolute;inset:0}
-#touch{position:fixed;inset:0;pointer-events:none}
-#touch>div{position:absolute;pointer-events:auto;border-radius:50%;background:#fff3;border:2px solid #fff6;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 14px sans-serif;user-select:none}
+:root{color-scheme:light dark;--bg:light-dark(#f2b632,#17142c);--ink:light-dark(#2a1408,#f6ecd8);--soft:light-dark(#5a3310,#c9bda4);--frame:light-dark(#a8441f,#8f3a1b);--panel:light-dark(#fbe3a4,#221e3d);--line:light-dark(#d79a1e,#3a345e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Trebuchet MS",sans-serif;touch-action:manipulation}
+.wrap{max-width:min(1000px,calc((100vh - 190px) * 1.667));min-width:min(100%,520px);margin:0 auto;padding:14px 14px 30px}
+h1,h2{margin:0;line-height:1.1;font-family:"Trebuchet MS",system-ui,sans-serif}
+#head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}#head h1{font-size:clamp(26px,4vw,40px);font-weight:800}#head p{margin:0;color:var(--soft)}
+#pGoal{margin:6px 0 10px;font-size:15px;max-width:80ch}
+#frame{background:var(--frame);border-radius:14px;padding:12px;background-image:radial-gradient(circle,#fffaf0 1.6px,transparent 2px);background-size:14px 14px;background-position:5px 5px}
+#screen{position:relative;aspect-ratio:5/3;width:100%;background:#1b1530;border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px var(--frame)}
+canvas{touch-action:none;display:block;image-rendering:pixelated;position:absolute;inset:0;width:100%;height:100%}
+#info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+#info>div{background:var(--panel);border-radius:12px;padding:16px 18px}#info h2{font-size:22px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--soft)}
+ul{margin:0;padding-left:20px;font-size:14px}li{margin:4px 0}
+#touch{position:fixed;inset:0;pointer-events:none;display:none}
+#touch>div{touch-action:none;position:absolute;pointer-events:auto;border-radius:50%;background:#fff3;border:2px solid #fff6;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 14px sans-serif;user-select:none}
 #stick{left:4vmin;bottom:4vmin;width:28vmin;height:28vmin}
 #knob{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#fff8;left:8vmin;top:8vmin}
 #btnA{right:4vmin;bottom:14vmin;width:16vmin;height:16vmin}
 #btnB{right:22vmin;bottom:6vmin;width:14vmin;height:14vmin}
 #btnX{right:4vmin;bottom:32vmin;width:12vmin;height:12vmin}
 #btnP{right:2vmin;top:2vmin;width:10vmin;height:10vmin;font-size:9px!important}
-#touch{display:none}
-@media (pointer:coarse){#touch{display:block}}
-</style></head><body>
-<canvas id="game"></canvas>
+/* phones and tablets: the game takes the whole screen and the page text is hidden */
+@media (pointer:coarse){#touch{display:block}#head,#pGoal,#info{display:none}.wrap{max-width:none;padding:0}#frame{position:fixed;inset:0;padding:0;border-radius:0;background:#1b1530}#screen{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}canvas{width:auto;height:auto}}
+</style>
+<meta name="theme-color" content="#1b1530"></head><body>
+<div class="wrap">
+<div id="head"><h1 id="pTitle"></h1><p id="pSub"></p></div>
+<p id="pGoal"></p>
+<div id="frame"><div id="screen"><canvas id="game"></canvas></div></div>
+<div id="info"><div id="pHow"></div><div id="pAbout"></div></div>
+</div>
 <div id="touch"><div id="stick"><div id="knob"></div></div><div id="btnA"></div><div id="btnB"></div><div id="btnX"></div><div id="btnP"></div></div>
 <script type="module" src="src/main.js"></script>
 </body></html>

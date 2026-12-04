@@ -5,6 +5,7 @@ import { loadSettings } from './systems/settings.js';
 import { TitleScene } from './scenes/title.js';
 import { WorldScene } from './scenes/world.js';
 import { LAND_IDS } from './systems/lands.js';
+import { buildPage } from './page.js';
 
 const canvas = document.getElementById('game');
 const game = { renderer: new Renderer(canvas), input: new Input(), audio: new AudioEngine(), settings: loadSettings(), scenes: [], debug: false, fps: 0, playTime: 0, slot: 1 };
@@ -14,8 +15,9 @@ game.pop = () => { const s = game.scenes.pop(); s?.leave?.(game); return s; };
 game.text = await (await fetch('data/dialogue.json')).json();
 game.kolams = await (await fetch('data/kolams.json')).json();
 game.lands = {}; for (const id of LAND_IDS) game.lands[id] = await (await fetch(`data/lands/${id}.json`)).json();
+buildPage(game.text.ui);
 for (const [id, k] of [['btnA', 'hit'], ['btnB', 'dash'], ['btnX', 'talk'], ['btnP', 'pause']]) document.getElementById(id).textContent = game.text.ui.touch[k]; // touch button labels come from the text file
-game.audio.setVolumes(game.settings.music, game.settings.sound); game.renderer.shakeOn = game.settings.shake;
+game.audio.muted = game.settings.muted; game.audio.setVolumes(game.settings.music, game.settings.sound); game.renderer.shakeOn = game.settings.shake;
 game.startWorld = (slot, saved, look, carry) => {
   const land = saved ? saved.state.land : carry ? carry.land : 0;
   game.scenes.length = 0; game.slot = slot; game.playTime = saved ? saved.playTime : game.playTime || 0; game.player = null; game.map = game.lands[LAND_IDS[land]];
@@ -25,7 +27,7 @@ game.nextLand = () => { // after a festival, walk the road to the next land (kee
   const st = game.state; if (st.land >= 4) return;
   game.startWorld(game.slot, null, st.look, { hearts: st.maxHearts, maxHearts: st.maxHearts, coins: st.coins, abilities: st.abilities, landsRestored: st.landsRestored, drumPieces: st.drumPieces, look: st.look, land: st.land + 1, finaleReady: false, champions: st.champions, goldenStick: st.goldenStick, kolamsDone: st.kolamsDone });
 };
-game.toTitle = () => { game.scenes.length = 0; game.renderer.sweepX = null; game.push(new TitleScene()); };
+game.toTitle = () => { game.scenes.length = 0; game.renderer.sweep = null; game.push(new TitleScene()); };
 addEventListener('keydown', () => game.audio.resume()); addEventListener('pointerdown', () => game.audio.resume());
 game.toTitle();
 window.__game = game; // for headless tests

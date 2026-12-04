@@ -2,10 +2,10 @@
 // Each land is built in a shared canonical layout (hub centre, 3 gated areas, boss arena east, road exit),
 // decorated with land-specific terrain, validated, then optionally flipped for a different feel.
 // Tiles: . ground  , path  " paddy  ~ deep water  s shallow water (needs swim)  T tree  R rock  y thorn  f fence  h hut
-//        G area gate  B boss gate  X road to next land (closed until the festival)  b bush  p pot (breakable)
+//        M temple (3x3 block)  G area gate  B boss gate  X road to next land (closed until the festival)  b bush  p pot (breakable)
 const fs = require('fs');
 const W = 80, H = 36;
-const SOLID = '#TfhGB~RyX';
+const SOLID = '#TfhMGB~RyX';
 const rngf = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
 const LANDS = [
@@ -65,6 +65,7 @@ function build(L, attempt) {
   if (L.exit) { set(79, 5, 'X'); set(79, 6, 'X'); }
   for (let x = 0; x < W; x++) for (const y of [0, H - 1]) if (!'~sX'.includes(g[y][x])) set(x, y, L.border || 'T'); // outer border
   for (let y = 0; y < H; y++) for (const x of [0, W - 1]) if (!'~sX'.includes(g[y][x])) set(x, y, L.border || 'T');
+  rect(3, 29, 5, 31, 'M'); // temple (3x3 solid block) in the temple-pond area
   // clear entity tiles; swim pocket (shallow ring) around the optional kolam in the hills
   for (const [x, y] of [...Object.values(ents), ...items, ...stones, ...sqItems]) set(x, y, '.');
   for (const [x, y] of Object.values(ents)) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (SOLID.includes(g[y + dy][x + dx])) set(x + dx, y + dy, '.');

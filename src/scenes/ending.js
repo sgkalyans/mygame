@@ -16,7 +16,7 @@ export class EndingScene {
   opaque = true;
   constructor(world) { this.world = world; this.t = 0; this.cue = {}; this.fw = []; this.credits = false; }
   enter(game) { const st = game.state; this.p = new Player(0, 0); this.p.look = st.look; this.p.gold = st.goldenStick; this.horse = new Npc({ kind: 'horse', x: 0, y: 0 }, 16); game.audio.setMusic('drone', 'finale'); }
-  finish(game) { game.state.ended = true; this.world.save(game); game.renderer.sweepX = null; game.toTitle(); }
+  finish(game) { game.state.ended = true; this.world.save(game); game.renderer.sweep = null; game.toTitle(); }
   update(dt, game) {
     const a = game.audio, inp = game.input; this.t += dt; const t = this.t;
     if (t > 1.5 && t < STORY && (inp.pressed('action') || inp.pressed('pause'))) { this.t = STORY; this.fw = []; a.setMusic('full', 'finale'); return; }

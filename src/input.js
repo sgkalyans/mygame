@@ -3,7 +3,7 @@ const KEYS = {
   left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'],
   up: ['ArrowUp', 'KeyW'], down: ['ArrowDown', 'KeyS'],
   attack: ['KeyJ', 'Space'], dash: ['KeyK', 'ShiftLeft', 'ShiftRight'],
-  action: ['KeyE', 'Enter'], pause: ['Escape', 'KeyP'], debug: ['F2'], debug2: ['F3'], undo: ['KeyZ', 'Backspace'], reset: ['KeyR'],
+  action: ['KeyE', 'Enter'], pause: ['Escape', 'KeyP'], debug: ['F2'], debug2: ['F3'], undo: ['KeyZ', 'Backspace'], reset: ['KeyR'], mute: ['KeyM'],
 };
 export class Input {
   constructor() {
@@ -60,7 +60,7 @@ export class Input {
     this.axis = { x, y };
     const q = v => Math.abs(v) > 0.5 ? Math.sign(v) : 0, nx = q(x), ny = q(y); // edge-triggered 8-way nav
     this.nav = (nx !== this._nx || ny !== this._ny) ? { x: nx, y: ny } : { x: 0, y: 0 }; this._nx = nx; this._ny = ny;
-    for (const n of ['attack', 'dash', 'action', 'pause', 'debug', 'debug2', 'undo', 'reset']) c[n] = kd(n) || !!pad[n] || !!this.touchBtn[n] || !!this.touchHit[n];
+    for (const n of ['attack', 'dash', 'action', 'pause', 'debug', 'debug2', 'undo', 'reset', 'mute']) c[n] = kd(n) || !!pad[n] || !!this.touchBtn[n] || !!this.touchHit[n];
     this.cur = c; this.hit.clear(); this.touchHit = {};
   }
   held(n) { return !!this.cur[n]; }

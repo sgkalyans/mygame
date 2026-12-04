@@ -1,4 +1,5 @@
 import { boxHitsSolid } from '../systems/collision.js';
+import { person, OUTFIT } from '../systems/art.js';
 const SPEED = 90; // px/s (spec)
 const DASH_SPEED = 240, DASH_TIME = 0.2, DASH_CD = 1.0, SWING = 0.18, COMBO_WINDOW = 0.5, SPIN_HOLD = 0.6, SPIN_TIME = 0.3;
 // Silambam stick fighting: strike, 3-hit combo (3rd = 2 damage + knockback), spin (hold, release; unlocked after land 1).
@@ -26,7 +27,7 @@ export class Player {
     this.kx = dx / m * 150; this.ky = dy / m * 150; this.attackT = 0; this.spinT = 0; this.holdT = 0;
   }
   update(dt, input, scene, abilities = {}) {
-    const { x, y } = input.axis;
+    const { x, y } = input.axis; this.anim = (this.anim || 0) + dt; this.moving = !!(x || y) && this.dashT <= 0;
     if (x || y) this.face = { x, y };
     if (this.invuln > 0) this.invuln -= dt;
     if (this.comboT > 0) this.comboT -= dt; else if (this.attackT <= 0) this.combo = 0;
@@ -63,12 +64,8 @@ export class Player {
     if (this.invuln > 0 && this.dashT <= 0 && Math.floor(this.invuln * 12) % 2) return; // blink while invincible
     r.rect(this.x + 3, this.y + 14, 10, 2, '#0004');
     if (this.inWater) { r.rect(this.x + 1, this.y + 12, 14, 3, 'rgba(255,255,255,0.7)'); r.rect(this.x + 3, this.y + 14, 10, 2, 'rgba(120,190,230,0.9)'); }
-    r.rect(this.x + 4, this.y + 2, 8, 12, this.charged ? '#fff3b0' : '#e8b040'); // body (glows when the spin is charged)
-    r.rect(this.x + 5, this.y, 6, 5, '#8a5a3a');
-    if (this.look === 'girl') { r.rect(this.x + 4, this.y - 1, 8, 3, '#2a1a1a'); r.rect(this.x + 11, this.y + 2, 2, 8, '#2a1a1a'); r.rect(this.x + 4, this.y + 11, 8, 3, '#c0392b'); } // hair braid, red wrap
-    else r.rect(this.x + 5, this.y - 1, 6, 2, '#2a1a1a'); // short hair
+    person(r, this.x, this.y, { ...OUTFIT[this.look], top: this.charged ? '#fff3b0' : OUTFIT[this.look].top }, this.face, this.moving, this.anim || 0); // glows when the spin is charged
     if (this.gold) r.rect(this.x + 13, this.y + 3, 2, 10, '#f2c230'); // golden stick carried at the side
-    r.rect(this.x + 7 + Math.sign(this.face.x) * 2, this.y + 6 + Math.sign(this.face.y) * 2, 2, 2, '#fff');
     if (this.spinT > 0) { // stick sweeping round the wanderer
       const a = (SPIN_TIME - this.spinT) / SPIN_TIME * Math.PI * 4, cx = this.x + 8, cy = this.y + 10;
       for (let i = 0; i < 4; i++) { const b = a + i * Math.PI / 2; r.rect(cx + Math.cos(b) * 20 - 3, cy + Math.sin(b) * 20 - 3, 6, 6, this.gold ? '#f2c230' : '#d9c08a'); }

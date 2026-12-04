@@ -23,6 +23,7 @@ disk will not work: browsers block ES modules on `file://`.)
 | Dash (once unlocked) | K / Shift | Dash | B |
 | Talk, confirm | E / Enter | Talk | X |
 | Pause | Esc / P | Menu (top right) | Start |
+| Sound on/off | M | Sound button | n/a |
 | Kolam: undo, reset | Z, R | buttons | n/a |
 
 The same instructions are in the game: "How to Play" on the title screen and in the pause menu (it also appears when a new game starts).
@@ -30,6 +31,9 @@ The same instructions are in the game: "How to Play" on the title screen and in 
 Pallanguzhi: Left/Right pick a cup, E sows it (hold E to speed up), Esc twice gives up. On touch, tap a cup.
 
 ## The game
+
+On desktop the game sits in a framed page with the goal and a how-to-play table; on phones it fills the screen. In the world, a hint
+bubble ("E: Talk") appears next to people and kolam stones, and a gold ! floats over anyone with something new to say.
 
 - Five lands in order: Paddy Farmlands, Pasture Forest, Fishing Coast, Misty Hills, Sunbaked Wasteland.
 - Each land: a village hub, three gated areas (kolam puzzles open the gates), three festival items, a boss arena, a festival and a reward.

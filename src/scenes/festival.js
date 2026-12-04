@@ -20,7 +20,7 @@ export class FestivalScene {
     if (t > 2.5 && t < 4.2 && Math.random() < 0.5) this.burst(1, 40);
     if (t >= 4 && !this.cue.boil) { this.cue.boil = 1; a.sfx('pop'); game.renderer.shake(2, 0.4); this.burst(30, 110); }
     if (t >= 4.5 && t < 8.5) {
-      game.renderer.sweepX = (t - 4.5) / 4 * (W + 20) - 10;
+      game.renderer.sweep = { x: this.pot.x, y: this.pot.y, r: (t - 4.5) / 4 * 230 };
       if (Math.random() < 0.8) this.petals.push({ x: cam.x + Math.random() * W, y: cam.y - 4, vy: this.kind === 'rain' ? 140 : 25 + Math.random() * 20, vx: this.kind === 'rain' ? -10 : (Math.random() - .5) * 20, c: this.kind === 'rain' ? '#8cc0e8' : ['#f06a8a', '#f2c230', '#fff'][Math.floor(Math.random() * 3)] });
     }
     for (const f of this.foam) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 90 * dt; f.life -= dt; }
@@ -30,7 +30,7 @@ export class FestivalScene {
       this.done = true; const st = game.state, F = w.T.festival;
       st.restored = true; st.landsRestored = st.land + 1; st.drumPieces = st.land + 1; st.maxHearts = Math.min(8, st.maxHearts + 1); st.hearts = st.maxHearts; st.quests.main = 'done';
       if (st.abilities[F.reward] !== undefined) st.abilities[F.reward] = true; else if (F.reward === 'ending') st.finaleReady = true;
-      game.renderer.sweepX = null; w.camTarget = null; game.audio.sfx('chime');
+      game.renderer.sweep = null; w.camTarget = null; game.audio.sfx('chime');
       game.push(new DialogueScene(null, F.lines, g => { g.pop(); w.save(g); }));
     }
   }
