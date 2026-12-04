@@ -31,7 +31,11 @@ for (let i = 0; i < 90; i++) { const x = 1 + (rnd() * (W - 2) | 0), y = 1 + (rnd
 // outer ring of trees
 for (let x = 0; x < W; x++) { set(x, 0, 'T'); set(x, H - 1, 'T'); } for (let y = 0; y < H; y++) { set(0, y, 'T'); set(W - 1, y, 'T'); }
 const spawn = { x: 28, y: 17 };
+const npcs = [{ id: 'horse', kind: 'horse', x: 27, y: 16 }, { id: 'elder', kind: 'elder', x: 31, y: 16 }, { id: 'grandmother', kind: 'grandmother', x: 31, y: 19 }];
+const items = [{ id: 'clay_pot', x: 14, y: 6 }, { id: 'sugarcane', x: 55, y: 31 }, { id: 'rice_flour', x: 15, y: 33 }];
+for (const i of items) set(i.x, i.y, '.');
 for (let y = 15; y <= 19; y++) for (let x = 26; x <= 31; x++) if (g[y][x] !== 'h') set(x, y, ',');
+for (const n of npcs) set(n.x, n.y, ',');
 
 // reachability check (gates treated as open; breakables as walkable)
 const solid = c => '#TfhG~B'.includes(c) && c !== 'G' && c !== 'B';
@@ -39,9 +43,10 @@ const seen = new Set([spawn.x + ',' + spawn.y]), q = [[spawn.x, spawn.y]];
 while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H || solid(g[ny][nx]) || seen.has(nx + ',' + ny)) continue; seen.add(nx + ',' + ny); q.push([nx, ny]); } }
 const targets = { area1: [9, 5], area2: [50, 30], area3: [3, 27], boss: [70, 17] };
 for (const [n, [x, y]] of Object.entries(targets)) { let c = g[y][x]; if (solid(c)) throw new Error(n + ' target is solid'); if (!seen.has(x + ',' + y)) throw new Error(n + ' unreachable'); }
+for (const o of [...npcs, ...items]) { if (solid(g[o.y][o.x]) || !seen.has(o.x + ',' + o.y)) throw new Error(o.id + ' misplaced'); }
 // and with gates closed, areas must NOT be reachable
 const closed = c => '#TfhG~B'.includes(c); const s2 = new Set([spawn.x + ',' + spawn.y]), q2 = [[spawn.x, spawn.y]];
 while (q2.length) { const [x, y] = q2.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H || closed(g[ny][nx]) || s2.has(nx + ',' + ny)) continue; s2.add(nx + ',' + ny); q2.push([nx, ny]); } }
 for (const [n, [x, y]] of Object.entries(targets)) if (s2.has(x + ',' + y)) throw new Error(n + ' reachable with gates closed');
-fs.writeFileSync(__dirname + '/../data/lands/paddy.json', JSON.stringify({ name: 'Paddy Farmlands', w: W, h: H, spawn, areas: targets, rows: g.map(r => r.join('')) }, null, 0).replace(/\],"rows":\[/, ',"rows":[').replace(/","/g, '",\n"'));
+fs.writeFileSync(__dirname + '/../data/lands/paddy.json', JSON.stringify({ name: 'Paddy Farmlands', w: W, h: H, spawn, areas: targets, npcs, items, rows: g.map(r => r.join('')) }, null, 0).replace(/","/g, '",\n"'));
 console.log('ok, reachable tiles:', seen.size);

@@ -1,1 +1,47 @@
-{ "debugHelp": "Move: WASD / arrows / stick. Hit: J or Space. Dash: K or Shift. Talk: E or Enter. Pause: Esc or P. Debug: F2" }
+{
+  "debugHelp": "Move: WASD/arrows. Hit: J. Talk: E. Pause: Esc",
+  "ui": {
+    "pauseTitle": "Paused", "resume": "Resume", "questLog": "Quest Log", "back": "Back",
+    "open": "Open quests", "finished": "Finished quests", "none": "Nothing here yet.",
+    "found": "You found: {item}!", "allFound": "All three festival items are found! The boss arena gate swings open."
+  },
+  "items": { "clay_pot": "Clay Pot", "sugarcane": "Sugarcane Bundle", "rice_flour": "Kolam Rice Flour" },
+  "quests": {
+    "main": { "title": "The Harvest Festival", "desc": "Find the 3 festival items: Clay Pot, Sugarcane Bundle and Kolam Rice Flour. Found {n} of 3." }
+  },
+  "npcs": {
+    "horse": {
+      "name": "Clay Horse Guardian",
+      "intro": [
+        "Wake up, wanderer. Look around you. The colour is draining from this land.",
+        "The Festival Drum has been broken into five pieces, and one hides in each land. Without the drum, no festival can begin.",
+        "Start with the Village Elder, here in the village. Talk to people by walking up and pressing E."
+      ],
+      "repeat": [
+        "Speak to the Village Elder. And remember, bushes and pots may hide coins. Swing your stick with J."
+      ]
+    },
+    "elder": {
+      "name": "Village Elder",
+      "start": [
+        "Welcome, traveller. Our harvest festival has been forgotten, and the rice pot will not boil over.",
+        "Three things are needed: a clay pot, a bundle of sugarcane and kolam rice flour. Each lies in a gated area around the village.",
+        "The Kolam Grandmother can help you open the gates."
+      ],
+      "active": [
+        "You have found {n} of the 3 festival items. Keep looking beyond the gates."
+      ],
+      "ready": [
+        "All three items! Wonderful. The arena gate is open now, and the Gloom's crow is waiting there.",
+        "Be brave, wanderer."
+      ]
+    },
+    "grandmother": {
+      "name": "Kolam Grandmother",
+      "lines": [
+        "Ah, a visitor! A kolam is a pattern drawn in rice flour, one unbroken line around the dots.",
+        "These gates are locked with kolam patterns. When you are ready, draw the pattern and the gate will open."
+      ]
+    }
+  }
+}

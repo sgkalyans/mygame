@@ -24,3 +24,9 @@ export function drawPickup(r, p, t) {
   if (p.kind === 'coin') { r.rect(p.x + 5, p.y + 5 + bob, 6, 6, '#f2c230'); r.rect(p.x + 6, p.y + 6 + bob, 2, 2, '#fff2a0'); }
   else { r.rect(p.x + 4, p.y + 5 + bob, 3, 3, '#e03a4a'); r.rect(p.x + 9, p.y + 5 + bob, 3, 3, '#e03a4a'); r.rect(p.x + 4, p.y + 8 + bob, 8, 3, '#e03a4a'); r.rect(p.x + 6, p.y + 11 + bob, 4, 2, '#e03a4a'); }
 }
+export function drawItem(r, it, t) {
+  const bob = Math.sin(t * 4) * 1.5, c = { clay_pot: '#c0623a', sugarcane: '#7fc050', rice_flour: '#f4f0e0' }[it.id];
+  r.rect(it.x + 2, it.y + 14, 12, 2, '#0004');
+  r.rect(it.x + 3, it.y + 3 + bob, 10, 10, '#f2c230'); r.rect(it.x + 4, it.y + 4 + bob, 8, 8, c);
+  if (Math.floor(t * 4) % 2) { r.rect(it.x + 1, it.y + 1 + bob, 2, 2, '#fff'); r.rect(it.x + 13, it.y + 11 + bob, 2, 2, '#fff'); }
+}
