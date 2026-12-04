@@ -3,13 +3,13 @@ const KEYS = {
   left: ['ArrowLeft', 'KeyA'], right: ['ArrowRight', 'KeyD'],
   up: ['ArrowUp', 'KeyW'], down: ['ArrowDown', 'KeyS'],
   attack: ['KeyJ', 'Space'], dash: ['KeyK', 'ShiftLeft', 'ShiftRight'],
-  action: ['KeyE', 'Enter'], pause: ['Escape', 'KeyP'], debug: ['F2'],
+  action: ['KeyE', 'Enter'], pause: ['Escape', 'KeyP'], debug: ['F2'], debug2: ['F3'],
 };
 export class Input {
   constructor() {
     this.down = new Set(); this.prev = {}; this.cur = {};
     this.touchAxis = { x: 0, y: 0 }; this.touchBtn = {};
-    addEventListener('keydown', e => { this.down.add(e.code); if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'F2') e.preventDefault(); });
+    addEventListener('keydown', e => { this.down.add(e.code); if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'F2' || e.code === 'F3') e.preventDefault(); });
     addEventListener('keyup', e => this.down.delete(e.code));
     addEventListener('blur', () => this.down.clear());
     this._initTouch();
@@ -53,7 +53,7 @@ export class Input {
     x += this.touchAxis.x; y += this.touchAxis.y;
     const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
     this.axis = { x, y };
-    for (const n of ['attack', 'dash', 'action', 'pause', 'debug']) c[n] = kd(n) || !!pad[n] || !!this.touchBtn[n];
+    for (const n of ['attack', 'dash', 'action', 'pause', 'debug', 'debug2']) c[n] = kd(n) || !!pad[n] || !!this.touchBtn[n];
     this.cur = c;
   }
   held(n) { return !!this.cur[n]; }

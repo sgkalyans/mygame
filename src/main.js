@@ -8,7 +8,7 @@ game.push = s => { game.scenes.push(s); s.enter?.(game); };
 game.pop = () => game.scenes.pop();
 
 const dialogue = await (await fetch('data/dialogue.json')).json();
-const map = await (await fetch('data/lands/testroom.json')).json();
+const map = await (await fetch('data/lands/paddy.json')).json();
 game.text = dialogue;
 game.push(new WorldScene(map));
 window.__game = game; // for headless tests
