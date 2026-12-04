@@ -5,13 +5,14 @@ import { BREAKABLE, drawTile, drawObject, drawPickup, drawItem } from '../system
 import { Npc } from '../entities/npc.js';
 import { DialogueScene } from './dialogue.js';
 import { PauseScene } from './pause.js';
+import { KolamScene } from './kolam.js';
 import { elderLines, fill } from '../systems/quests.js';
 
 export class WorldScene {
   constructor(map) { this.map = map; this.tiles = map.rows.map(r => [...r]); this.objects = []; this.pickups = []; this.npcs = []; this.items = []; this.time = 0; }
   enter(game) {
-    game.state = { hearts: 3, maxHearts: 3, coins: 0, found: [], quests: { main: 'none' }, metHorse: false };
-    this.npcs = this.map.npcs.map(n => new Npc(n, TILE)); this.items = this.map.items.map(i => ({ id: i.id, x: i.x * TILE, y: i.y * TILE }));
+    game.state = { hearts: 3, maxHearts: 3, coins: 0, found: [], solved: [], quests: { main: 'none' }, metHorse: false };
+    this.npcs = [...this.map.npcs, ...this.map.kolams.map(k => ({ ...k, kind: 'kolam' }))].map(n => new Npc(n, TILE)); this.items = this.map.items.map(i => ({ id: i.id, x: i.x * TILE, y: i.y * TILE }));
     this.tiles.forEach((row, y) => row.forEach((t, x) => {
       if (BREAKABLE[t]) { this.objects.push({ x: x * TILE, y: y * TILE, kind: BREAKABLE[t] }); row[x] = '.'; }
     }));
@@ -21,11 +22,24 @@ export class WorldScene {
   }
   say(game, name, lines, onEnd) { game.push(new DialogueScene(name, lines, onEnd)); }
   talk(game, npc) {
+    if (npc.kind === 'kolam') return this.openKolam(game, npc);
     const d = game.text.npcs[npc.id], st = game.state; let lines;
     if (npc.id === 'horse') { lines = st.metHorse ? d.repeat : d.intro; st.metHorse = true; }
     else if (npc.id === 'elder') lines = elderLines(game);
     else lines = d.lines;
     this.say(game, d.name, lines);
+  }
+  openKolam(game, k) {
+    const ui = game.text.ui, st = game.state;
+    if (st.solved.includes(k.id)) return this.say(game, null, [ui.already]);
+    game.push(new KolamScene(game.kolams[k.puzzle], g => {
+      st.solved.push(k.id); k.solved = true;
+      for (const [x, y] of k.opens || []) this.tiles[y][x] = ',';
+      const lines = [];
+      if (k.opens?.length) lines.push(ui.gateOpens);
+      if (k.bonus) { st.maxHearts = Math.min(8, st.maxHearts + 1); st.hearts = st.maxHearts; lines.push(ui.bonusHeart); }
+      this.say(g, null, lines);
+    }));
   }
   nearestNpc(p) {
     const f = Math.abs(p.face.x) > Math.abs(p.face.y) ? { x: Math.sign(p.face.x), y: 0 } : { x: 0, y: Math.sign(p.face.y) || 1 };

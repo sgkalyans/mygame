@@ -1,13 +1,39 @@
 {
   "debugHelp": "Move: WASD/arrows. Hit: J. Talk: E. Pause: Esc",
   "ui": {
-    "pauseTitle": "Paused", "resume": "Resume", "questLog": "Quest Log", "back": "Back",
-    "open": "Open quests", "finished": "Finished quests", "none": "Nothing here yet.",
-    "found": "You found: {item}!", "allFound": "All three festival items are found! The boss arena gate swings open."
+    "pauseTitle": "Paused",
+    "resume": "Resume",
+    "questLog": "Quest Log",
+    "back": "Back",
+    "open": "Open quests",
+    "finished": "Finished quests",
+    "none": "Nothing here yet.",
+    "found": "You found: {item}!",
+    "allFound": "All three festival items are found! The boss arena gate swings open.",
+    "kolam": {
+      "title": "Kolam Gate",
+      "hint": "Draw ONE line over every path. Use each path once.",
+      "undo": "Undo (Z)",
+      "reset": "Reset (R)",
+      "leave": "Leave (Esc)",
+      "solved": "Kolam complete!",
+      "start": "Press E to start (or drag from a dot)."
+    },
+    "gateOpens": "The kolam is complete. The gate swings open!",
+    "bonusHeart": "A hard kolam, solved! You feel stronger: +1 heart.",
+    "already": "This kolam is already complete.",
+    "kolamStone": "Kolam stone"
   },
-  "items": { "clay_pot": "Clay Pot", "sugarcane": "Sugarcane Bundle", "rice_flour": "Kolam Rice Flour" },
+  "items": {
+    "clay_pot": "Clay Pot",
+    "sugarcane": "Sugarcane Bundle",
+    "rice_flour": "Kolam Rice Flour"
+  },
   "quests": {
-    "main": { "title": "The Harvest Festival", "desc": "Find the 3 festival items: Clay Pot, Sugarcane Bundle and Kolam Rice Flour. Found {n} of 3." }
+    "main": {
+      "title": "The Harvest Festival",
+      "desc": "Find the 3 festival items: Clay Pot, Sugarcane Bundle and Kolam Rice Flour. Found {n} of 3."
+    }
   },
   "npcs": {
     "horse": {
@@ -39,8 +65,9 @@
     "grandmother": {
       "name": "Kolam Grandmother",
       "lines": [
-        "Ah, a visitor! A kolam is a pattern drawn in rice flour, one unbroken line around the dots.",
-        "These gates are locked with kolam patterns. When you are ready, draw the pattern and the gate will open."
+        "Ah, a visitor! A kolam is a pattern drawn in rice flour: one unbroken line, never lifted, never crossing the same path twice.",
+        "Each gate has a kolam stone nearby. Stand near it and press E to draw the pattern, and the gate will open.",
+        "There are harder kolams hidden around the land too. Solve them for a bonus heart."
       ]
     }
   }

@@ -5,11 +5,12 @@ import { WorldScene } from './scenes/world.js';
 const canvas = document.getElementById('game');
 const game = { renderer: new Renderer(canvas), input: new Input(), scenes: [], debug: false, fps: 0 };
 game.push = s => { game.scenes.push(s); s.enter?.(game); };
-game.pop = () => game.scenes.pop();
+game.pop = () => { const s = game.scenes.pop(); s?.leave?.(game); return s; };
 
 const dialogue = await (await fetch('data/dialogue.json')).json();
 const map = await (await fetch('data/lands/paddy.json')).json();
 game.text = dialogue;
+game.kolams = await (await fetch('data/kolams.json')).json();
 game.push(new WorldScene(map));
 window.__game = game; // for headless tests
 
