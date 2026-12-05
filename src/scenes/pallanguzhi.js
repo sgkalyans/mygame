@@ -39,7 +39,9 @@ export class PallanguzhiScene {
       while (this.t >= this.dur && this.queue.length) { this.t -= this.dur; this.step(this.queue.shift(), game); }
       if (!this.queue.length && this.t >= 0.45) this.settle(game);
     } else if (this.mode === 'ai') {
-      this.t += dt; if (this.t > 0.9) this.start(chooseMove(this.s, this.level, Math.random, this.lapse), game);
+      this.t += dt; // the champion thinks, then shows the cup it picked (gold highlight and arrow) before sowing
+      if (this.t > 0.7 && this.aiPick === undefined) { this.aiPick = chooseMove(this.s, this.level, Math.random, this.lapse); this.hot = this.aiPick; this.noteT = 0; game.audio.sfx('blip'); }
+      if (this.t > 1.7) { const m = this.aiPick; this.aiPick = undefined; this.start(m, game); }
     } else {
       const n = inp.nav.x, legal = legalMoves(this.s.board, 0);
       if (n) { let c = this.cur; do c = (c + n + 7) % 7; while (this.s.board[c] === 0); this.cur = c; game.audio.sfx('blip'); }
@@ -63,8 +65,9 @@ export class PallanguzhiScene {
       c.fillStyle = '#4a2812'; c.beginPath(); c.arc(X(i), Y(i), R, 0, 7); c.fill();
       this.seeds(c, i, this.disp[i]); const lab = String(this.disp[i]); r.text(lab, X(i) - lab.length * 2.5, i < 7 ? Y(i) + R + 12 : Y(i) - R - 6, this.disp[i] ? '#fff' : '#7a6a5a');
     }
+    if (this.mode === 'ai' && this.aiPick !== undefined) r.text('v', X(this.aiPick) - 2, Y(this.aiPick) - R - 16, '#f2c230');
     if (this.mode === 'choose') r.text('^', X(this.cur) - 2, Y(this.cur) + R + 24, '#f2c230');
-    let msg = this.mode === 'choose' ? ui.yourTurn : this.mode === 'ai' ? fill(ui.foeTurn, { name: this.name }) : fill(ui.hand, { n: Math.max(0, this.hand) });
+    let msg = this.mode === 'choose' ? ui.yourTurn : this.mode === 'ai' ? fill(this.aiPick !== undefined ? ui.foePicks : ui.foeTurn, { name: this.name }) : fill(ui.hand, { n: Math.max(0, this.hand) });
     if (this.noteT > 0) msg = this.note; if (this.ask > 0) msg = ui.forfeitAsk;
     if (this.mode === 'choose' && this.s.board[this.cur] > 0 && !this.noteT && !this.ask) { const n = applyMove(this.s, this.cur).captured; msg = n ? fill(ui.preview, { n }) : ui.previewNone; }
     r.text(msg, 12, 172, this.noteT > 0 || this.ask > 0 || (this.mode === 'choose' && msg === fill(ui.preview, { n: msg.replace(/\D/g, '') })) ? '#f2c230' : '#fff'); r.text(game.input.touch ? ui.tapHelp : ui.help, 12, 184, '#9a8a7a');

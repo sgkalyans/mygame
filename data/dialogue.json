@@ -83,6 +83,7 @@
    "previewNone": "Sowing from this cup captures nothing.",
    "preview": "Sowing from this cup wins {n} seeds!",
    "foeTurn": "{name} is choosing...",
+   "foePicks": "{name} starts from this cup.",
    "hand": "Seeds in hand: {n}",
    "captured": "Captured {n} seeds!",
    "win": "You win!",
