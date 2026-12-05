@@ -9,7 +9,7 @@ export class PallanguzhiScene {
   opaque = true; // covers the whole screen, so scenes beneath are not drawn
   constructor(name, level, onEnd, lapse = 0) {
     this.name = name; this.level = level; this.lapse = lapse; this.onEnd = onEnd; this.s = newGame(); this.disp = this.s.board.slice(); this.ds = [0, 0];
-    this.hand = 0; this.mode = 'choose'; this.cur = 3; this.t = 0; this.queue = []; this.pend = null; this.mover = 0; this.note = ''; this.noteT = 0; this.hot = -1; this.out = null; this.ask = 0; this.time = 0;
+    this.hand = 0; this.mode = 'choose'; this.cur = 3; this.t = 0; this.queue = []; this.pend = null; this.mover = 0; this.note = ''; this.noteT = 0; this.hot = -1; this.out = null; this.ask = 0; this.sel = -1; this.time = 0;
   }
   start(cup, game) {
     const r = applyMove(this.s, cup); this.queue = r.steps; this.dur = Math.min(STEP, 3 / r.steps.length); this.pend = r.state; this.mover = this.s.turn; this.mode = 'anim'; this.t = 0; this.hand = 0; this.noteT = 0; game.audio.sfx('blip');
@@ -44,7 +44,7 @@ export class PallanguzhiScene {
       const n = inp.nav.x, legal = legalMoves(this.s.board, 0);
       if (n) { let c = this.cur; do c = (c + n + 7) % 7; while (this.s.board[c] === 0); this.cur = c; game.audio.sfx('blip'); }
       let pick = -1; if (inp.pressed('action') || inp.pressed('attack')) pick = this.cur;
-      const tp = inp.tap; if (tp) for (let i = 0; i < 7; i++) if (Math.hypot(tp.x - X(i), tp.y - Y(i)) < R + 6) { this.cur = i; pick = i; }
+      const tp = inp.tap; if (tp) for (let i = 0; i < 7; i++) if (Math.hypot(tp.x - X(i), tp.y - Y(i)) < R + 6) { if (i === this.sel && this.s.board[i] > 0) pick = i; else { this.cur = i; this.sel = i; game.audio.sfx('blip'); } } // first tap shows the preview, second plays
       if (pick >= 0) { if (legal.includes(pick)) this.start(pick, game); else { this.note = ui.empty; this.noteT = 1.2; game.audio.sfx('bad'); } }
     }
   }
@@ -66,7 +66,8 @@ export class PallanguzhiScene {
     if (this.mode === 'choose') r.text('^', X(this.cur) - 2, Y(this.cur) + R + 24, '#f2c230');
     let msg = this.mode === 'choose' ? ui.yourTurn : this.mode === 'ai' ? fill(ui.foeTurn, { name: this.name }) : fill(ui.hand, { n: Math.max(0, this.hand) });
     if (this.noteT > 0) msg = this.note; if (this.ask > 0) msg = ui.forfeitAsk;
-    r.text(msg, 12, 172, this.noteT > 0 || this.ask > 0 ? '#f2c230' : '#fff'); r.text(game.input.touch ? ui.tapHelp : ui.help, 12, 184, '#9a8a7a');
+    if (this.mode === 'choose' && this.s.board[this.cur] > 0 && !this.noteT && !this.ask) { const n = applyMove(this.s, this.cur).captured; msg = n ? fill(ui.preview, { n }) : ui.previewNone; }
+    r.text(msg, 12, 172, this.noteT > 0 || this.ask > 0 || (this.mode === 'choose' && msg === fill(ui.preview, { n: msg.replace(/\D/g, '') })) ? '#f2c230' : '#fff'); r.text(game.input.touch ? ui.tapHelp : ui.help, 12, 184, '#9a8a7a');
     if (this.mode === 'over') {
       const o = this.out; panel(r, 40, 56, W - 80, 64);
       const t = o.winner === 0 ? ui.win : o.winner === 1 ? ui.lose : ui.draw; r.text(t, W / 2 - c.measureText(t).width / 2, 76, '#f2c230');

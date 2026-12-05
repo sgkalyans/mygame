@@ -14,5 +14,5 @@ await page.touchscreen.tap(...c(await box('btnP'))); await sleep(300); ok((await
 await G(() => __game.pop());
 await G(async () => { const m = await import('./src/scenes/pallanguzhi.js'); __game.push(new m.PallanguzhiScene('Test', 1, () => {})); }); await sleep(300);
 const cv = await box('game'), cup = (i, row) => [cv.x + (52 + i * 36) / 320 * cv.width, cv.y + (row ? 128 : 80) / 192 * cv.height];
-await page.touchscreen.tap(...cup(2, 1)); await sleep(300); ok(await G(() => __game.scenes[__game.scenes.length - 1].mode) === 'anim', 'tapping a cup sows it');
+await page.touchscreen.tap(...cup(2, 1)); await sleep(300); ok(await G(() => __game.scenes[__game.scenes.length - 1].cur) === 2, 'first tap selects a cup (preview)'); await page.touchscreen.tap(...cup(2, 1)); await sleep(300); ok(await G(() => __game.scenes[__game.scenes.length - 1].mode) === 'anim', 'tapping a cup sows it');
 ok(t.errors.length === 0, 'no page errors'); await t.close(); console.log(bad ? 'TOUCH FAILED' : 'touch ok'); process.exit(bad ? 1 : 0);

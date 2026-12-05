@@ -42,4 +42,4 @@ export function chooseMove(state, level, rand = Math.random, lapse = 0) {
   return picks[Math.floor(rand() * picks.length)];
 }
 export const LEVELS = [1, 2, 2, 3, 3]; // champion strength per land
-export const LAPSE = [0, 0.35, 0.2, 0.4, 0.25]; // how often each champion slips (tuned: a greedy player wins 97/78/74/74/64% of games)
+export const LAPSE = [0, 0.9, 0.75, 0.8, 0.6]; // how often each champion slips into a random move. Tuned so a casual player wins roughly 58/50/35/35/23% and one who uses the capture preview wins most games

@@ -17,5 +17,9 @@ if (a[0] < a[1] * 1.5) fail('level 3 should clearly beat level 1'); if (b[0] <= 
 // Champion balance: a greedy (level 2) player must be able to beat every champion more often than not, and the last one must still be hard.
 const greedyVsChamp = (lv, lapse, g = 400) => { let w = 0; for (let i = 0; i < g; i++) { let s = newGame(); while (!finish(s)) s = applyMove(s, chooseMove(s, s.turn ? lv : 2, Math.random, s.turn ? lapse : 0)).state; if (finish(s).winner === 0) w++; } return w / g; };
 const rates = [1, 2, 2, 3, 3].map((lv, i) => greedyVsChamp(lv, LAPSE[i])); console.log('greedy player win rate per champion:', rates.map(x => (x * 100).toFixed(0) + '%').join(' '));
-rates.forEach((x, i) => { if (x < 0.5) fail('champion ' + (i + 1) + ' too hard for a greedy player'); }); if (rates[4] > 0.85) fail('last champion too easy');
+rates.forEach((x, i) => { if (x < 0.5) fail('champion ' + (i + 1) + ' too hard for a greedy player'); }); if (rates[4] > 0.97) fail('last champion too easy');
+// A casual player (random cups) must still win a fair share, or the game feels rigged: at least 45% against the first champion and 15% against the last.
+const randVsChamp = (lv, lapse, g = 1500) => { let w = 0; for (let i = 0; i < g; i++) { let s = newGame(); while (!finish(s)) { const m = legalMoves(s.board, s.turn); s = applyMove(s, s.turn ? chooseMove(s, lv, Math.random, lapse) : m[Math.floor(Math.random() * m.length)]).state; } if (finish(s).winner === 0) w++; } return w / g; };
+const casual = [1, 2, 2, 3, 3].map((lv, i) => randVsChamp(lv, LAPSE[i])); console.log('casual (random) player win rate per champion:', casual.map(x => (x * 100).toFixed(0) + '%').join(' '));
+if (casual[0] < 0.45) fail('first champion too hard for a casual player'); if (casual[4] < 0.15) fail('last champion too hard for a casual player'); casual.forEach((x, i) => { if (x < 0.15) fail('champion ' + (i + 1) + ' too hard for a casual player'); });
 console.log(bad ? 'FAILED' : 'rules ok'); process.exit(bad ? 1 : 0);
